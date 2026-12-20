@@ -2,7 +2,7 @@
   var slug = document.body.getAttribute("data-gecko");
   var g = (window.LG_GECKOS || {})[slug];
   var cfg = window.LG_CONFIG || {};
-  if (!g) { location.replace(new URL("../../404.html", location.href).href); return; }
+  if (!g) { return; }
 
   function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
   set("code", g.code);
