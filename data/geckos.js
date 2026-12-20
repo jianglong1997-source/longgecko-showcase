@@ -21,5 +21,15 @@ window.LG_GECKOS = {
     status: "sold",
     video: "../../videos/E042.mp4",
     poster: "../../videos/E042-poster.jpg"
+  },
+  "E108": {
+    code: "LÓ-E108",
+    morph: "Stripe Oreo Zero",
+    recessive: "Het Patty · 66% Het Ghost",
+    sex: "Male · 公",
+    dob: "15 Sep 2026",
+    status: "available",
+    video: "../../videos/E108.mp4",
+    poster: "../../videos/E108-poster.jpg"
   }
 };
