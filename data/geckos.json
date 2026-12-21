@@ -1,0 +1,1528 @@
+[
+  {
+    "id": "A001",
+    "tab": "ABC 2024",
+    "code": "LÓ-A001",
+    "morph": "Ghost",
+    "recessive": "Het Oreo Zulu · 66% Het Patty",
+    "sex": "Male · 公",
+    "dob": "15 Apr 2024",
+    "status": "available"
+  },
+  {
+    "id": "A002",
+    "tab": "ABC 2024",
+    "code": "LÓ-A002",
+    "morph": "Caramel Zulu",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "14 Apr 2023",
+    "status": "available"
+  },
+  {
+    "id": "A003",
+    "tab": "ABC 2024",
+    "code": "LÓ-A003",
+    "morph": "Whiteout Zulu",
+    "recessive": "Het Oreo · 66% Het Caramel",
+    "sex": "Male · 公",
+    "dob": "21 Aug 2024",
+    "status": "available"
+  },
+  {
+    "id": "A004",
+    "tab": "ABC 2024",
+    "code": "LÓ-A004",
+    "morph": "Amel Zero",
+    "recessive": "66% Het Patty",
+    "sex": "Female · 母",
+    "dob": "31 Jan 2024",
+    "status": "available"
+  },
+  {
+    "id": "A005",
+    "tab": "ABC 2024",
+    "code": "LÓ-A005",
+    "morph": "Zulu",
+    "recessive": "Het Ghost Oreo",
+    "sex": "Female · 母",
+    "dob": "1 May 2024",
+    "status": "available"
+  },
+  {
+    "id": "A006",
+    "tab": "ABC 2024",
+    "code": "LÓ-A006",
+    "morph": "Whiteout Ghost Oreo Patty",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "11 Aug 2024",
+    "status": "available"
+  },
+  {
+    "id": "A007",
+    "tab": "ABC 2024",
+    "code": "LÓ-A007",
+    "morph": "Whiteout",
+    "recessive": "Het Patty · 50% Het Caramel Zulu",
+    "sex": "Female · 母",
+    "dob": "3 Jul 2023",
+    "status": "available"
+  },
+  {
+    "id": "A008",
+    "tab": "ABC 2024",
+    "code": "LÓ-A008",
+    "morph": "Whiteout Patty",
+    "recessive": "Het Oreo · 66% Het Ghost",
+    "sex": "Female · 母",
+    "dob": "1 May 2024",
+    "status": "available"
+  },
+  {
+    "id": "B002",
+    "tab": "ABC 2024",
+    "code": "LÓ-B002",
+    "morph": "Whiteout Oreo",
+    "recessive": "Het Zulu · ph Patty",
+    "sex": "Female · 母",
+    "dob": "22 Mar 2025",
+    "status": "available"
+  },
+  {
+    "id": "B003",
+    "tab": "ABC 2024",
+    "code": "LÓ-B003",
+    "morph": "Oreo Patty",
+    "recessive": "66% Het Amel Zulu",
+    "sex": "Female · 母",
+    "dob": "10 Mar 2025",
+    "status": "available"
+  },
+  {
+    "id": "B004",
+    "tab": "ABC 2024",
+    "code": "LÓ-B004",
+    "morph": "Whiteout Amel Zulu",
+    "recessive": "Het Patty · 66% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "9 Apr 2025",
+    "status": "available"
+  },
+  {
+    "id": "B005",
+    "tab": "ABC 2024",
+    "code": "LÓ-B005",
+    "morph": "Whiteout Oreo",
+    "recessive": "Het Caramel · 66% Het Zulu",
+    "sex": "Female · 母",
+    "dob": "3 Apr 2025",
+    "status": "available"
+  },
+  {
+    "id": "B006",
+    "tab": "ABC 2024",
+    "code": "LÓ-B006",
+    "morph": "Oreo Zulu",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "17 Apr 2024",
+    "status": "available"
+  },
+  {
+    "id": "B007",
+    "tab": "ABC 2024",
+    "code": "LÓ-B007",
+    "morph": "red eye（待确认）",
+    "recessive": "ph Oreo Zulu",
+    "sex": "Female · 母",
+    "dob": "30 Apr 2025",
+    "status": "available"
+  },
+  {
+    "id": "C001",
+    "tab": "ABC 2024",
+    "code": "LÓ-C001",
+    "morph": "Whiteout Oreo Zulu",
+    "recessive": "66% Het Patty",
+    "sex": "Female · 母",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "C002",
+    "tab": "ABC 2024",
+    "code": "LÓ-C002",
+    "morph": "Zulu Zero",
+    "recessive": "Het Amel Oreo Patty",
+    "sex": "Female · 母",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "C003",
+    "tab": "ABC 2024",
+    "code": "LÓ-C003",
+    "morph": "Whiteout Oreo",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "C004",
+    "tab": "ABC 2024",
+    "code": "LÓ-C004",
+    "morph": "Amel Patty",
+    "recessive": "Het Oreo Zulu",
+    "sex": "Male · 公",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "C005",
+    "tab": "ABC 2024",
+    "code": "LÓ-C005",
+    "morph": "Amel",
+    "recessive": "Het Oreo Patty Zulu",
+    "sex": "Female · 母",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "C006",
+    "tab": "ABC 2024",
+    "code": "LÓ-C006",
+    "morph": "Whiteout Oreo Zero",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "5 Mar 2025",
+    "status": "available"
+  },
+  {
+    "id": "C007",
+    "tab": "ABC 2024",
+    "code": "LÓ-C007",
+    "morph": "Oreo",
+    "recessive": "Het Ghost Patty Zulu",
+    "sex": "Female · 母",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "C009",
+    "tab": "ABC 2024",
+    "code": "LÓ-C009",
+    "morph": "Ghost Oreo",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "1 Jun 2025",
+    "status": "available"
+  },
+  {
+    "id": "C010",
+    "tab": "ABC 2024",
+    "code": "LÓ-C010",
+    "morph": "Whiteout Ghost Zulu",
+    "recessive": "Het Caramel",
+    "sex": "Male · 公",
+    "dob": "1 Jun 2024",
+    "status": "available"
+  },
+  {
+    "id": "C011",
+    "tab": "ABC 2024",
+    "code": "LÓ-C011",
+    "morph": "Amel",
+    "recessive": "Het Patty",
+    "sex": "Male · 公",
+    "dob": "30 Jun 2023",
+    "status": "available"
+  },
+  {
+    "id": "C012",
+    "tab": "ABC 2024",
+    "code": "LÓ-C012",
+    "morph": "Oreo",
+    "recessive": "Het Patty",
+    "sex": "Female · 母",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "C013",
+    "tab": "ABC 2024",
+    "code": "LÓ-C013",
+    "morph": "Whiteout Caramel Oreo Zulu",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "11 Apr 2024",
+    "status": "available"
+  },
+  {
+    "id": "C014",
+    "tab": "ABC 2024",
+    "code": "LÓ-C014",
+    "morph": "Stripe Amel Patty",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "24 Dec 2023",
+    "status": "available"
+  },
+  {
+    "id": "D001",
+    "tab": "D 2025",
+    "code": "LÓ-D001",
+    "morph": "Banded",
+    "recessive": "Het Patty · 50% Het Amel Oreo",
+    "sex": "Female · 母",
+    "dob": "21 Aug 2025",
+    "status": "available"
+  },
+  {
+    "id": "D002",
+    "tab": "D 2025",
+    "code": "LÓ-D002",
+    "morph": "Patty",
+    "recessive": "50% Het Amel Oreo",
+    "sex": "Female · 母",
+    "dob": "22 Aug 2025",
+    "status": "available"
+  },
+  {
+    "id": "D003",
+    "tab": "D 2025",
+    "code": "LÓ-D003",
+    "morph": "Patty",
+    "recessive": "50% Het Amel Oreo",
+    "sex": "Male · 公",
+    "dob": "3 Sep 2025",
+    "status": "available"
+  },
+  {
+    "id": "D004",
+    "tab": "D 2025",
+    "code": "LÓ-D004",
+    "morph": "Whiteout Patty",
+    "recessive": "50% Het Amel Oreo",
+    "sex": "Male · 公",
+    "dob": "3 Sep 2025",
+    "status": "available"
+  },
+  {
+    "id": "D005",
+    "tab": "D 2025",
+    "code": "LÓ-D005",
+    "morph": "Zero",
+    "recessive": "Het Patty · 50% Het Amel Oreo",
+    "sex": "Female · 母",
+    "dob": "4 Sep 2025",
+    "status": "available"
+  },
+  {
+    "id": "D006",
+    "tab": "D 2025",
+    "code": "LÓ-D006",
+    "morph": "Zero",
+    "recessive": "Het Patty · 50% Het Amel Oreo",
+    "sex": "Female · 母",
+    "dob": "6 Sep 2025",
+    "status": "available"
+  },
+  {
+    "id": "D007",
+    "tab": "D 2025",
+    "code": "LÓ-D007",
+    "morph": "Patty",
+    "recessive": "ph Caramel Oreo",
+    "sex": "Female · 母",
+    "dob": "3 Oct 2025",
+    "status": "available"
+  },
+  {
+    "id": "D008",
+    "tab": "D 2025",
+    "code": "LÓ-D008",
+    "morph": "Patty",
+    "recessive": "ph Caramel Oreo",
+    "sex": "Female · 母",
+    "dob": "3 Oct 2025",
+    "status": "available"
+  },
+  {
+    "id": "D009",
+    "tab": "D 2025",
+    "code": "LÓ-D009",
+    "morph": "Whiteout Zero",
+    "recessive": "Het Patty · ph Caramel Oreo",
+    "sex": "Female · 母",
+    "dob": "23 Oct 2025",
+    "status": "available"
+  },
+  {
+    "id": "D010",
+    "tab": "D 2025",
+    "code": "LÓ-D010",
+    "morph": "Whiteout",
+    "recessive": "Het Patty · ph Caramel Oreo",
+    "sex": "Female · 母",
+    "dob": "23 Oct 2025",
+    "status": "available"
+  },
+  {
+    "id": "D011",
+    "tab": "D 2025",
+    "code": "LÓ-D011",
+    "morph": "Zero",
+    "recessive": "Het Patty · ph Caramel Oreo",
+    "sex": "Female · 母",
+    "dob": "9 Nov 2025",
+    "status": "available"
+  },
+  {
+    "id": "D012",
+    "tab": "D 2025",
+    "code": "LÓ-D012",
+    "morph": "Patty",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "9 Nov 2025",
+    "status": "available"
+  },
+  {
+    "id": "D013",
+    "tab": "D 2025",
+    "code": "LÓ-D013",
+    "morph": "Amel",
+    "recessive": "Het Zero",
+    "sex": "Female · 母",
+    "dob": "11 Nov 2025",
+    "status": "available"
+  },
+  {
+    "id": "D014",
+    "tab": "D 2025",
+    "code": "LÓ-D014",
+    "morph": "Oreo",
+    "recessive": "Het Ghost Zulu",
+    "sex": "Female · 母",
+    "dob": "19 Dec 2025",
+    "status": "available"
+  },
+  {
+    "id": "D015",
+    "tab": "D 2025",
+    "code": "LÓ-D015",
+    "morph": "Zulu",
+    "recessive": "Het Ghost · 66% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "29 Dec 2025",
+    "status": "available"
+  },
+  {
+    "id": "D016",
+    "tab": "D 2025",
+    "code": "LÓ-D016",
+    "morph": "Zulu",
+    "recessive": "Het Ghost · 66% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "29 Dec 2025",
+    "status": "available"
+  },
+  {
+    "id": "D017",
+    "tab": "D 2025",
+    "code": "LÓ-D017",
+    "morph": "Ghost Zulu",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "30 Aug 2025",
+    "status": "available"
+  },
+  {
+    "id": "D045",
+    "tab": "D 2025",
+    "code": "LÓ-D045",
+    "morph": "Snow（待确认）",
+    "recessive": "Het Zulu",
+    "sex": "Male · 公",
+    "dob": "24 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "D023",
+    "tab": "D 2025",
+    "code": "LÓ-D023",
+    "morph": "Ghost",
+    "recessive": "Het Oreo Patty",
+    "sex": "Female · 母",
+    "dob": "31 Mar 2025",
+    "status": "available"
+  },
+  {
+    "id": "D058",
+    "tab": "D 2025",
+    "code": "LÓ-D058",
+    "morph": "Stripe Whiteout Amel",
+    "recessive": "Het Patty",
+    "sex": "Female · 母",
+    "dob": "25 Dec 2025",
+    "status": "available"
+  },
+  {
+    "id": "D055",
+    "tab": "D 2025",
+    "code": "LÓ-D055",
+    "morph": "Stripe Ghost Oreo",
+    "recessive": "Het Zulu",
+    "sex": "Male · 公",
+    "dob": "28 Oct 2025",
+    "status": "available"
+  },
+  {
+    "id": "D021",
+    "tab": "D 2025",
+    "code": "LÓ-D021",
+    "morph": "Zulu",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "11 Apr 2024",
+    "status": "available"
+  },
+  {
+    "id": "D087",
+    "tab": "D 2025",
+    "code": "LÓ-D087",
+    "morph": "Whiteout",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "15 Jan 2024",
+    "status": "available"
+  },
+  {
+    "id": "D024",
+    "tab": "D 2025",
+    "code": "LÓ-D024",
+    "morph": "Stripe Normal",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "30 Jan 2024",
+    "status": "available"
+  },
+  {
+    "id": "E001",
+    "tab": "E 2026",
+    "code": "LÓ-E001",
+    "morph": "Oreo",
+    "recessive": "Het Ghost Zulu",
+    "sex": "Female · 母",
+    "dob": "2 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E002",
+    "tab": "E 2026",
+    "code": "LÓ-E002",
+    "morph": "Banded",
+    "recessive": "Het Ghost Zulu · 66% Het Oreo",
+    "sex": "Female · 母",
+    "dob": "3 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E003",
+    "tab": "E 2026",
+    "code": "LÓ-E003",
+    "morph": "Amel Zulu",
+    "recessive": "66% Het Oreo Patty",
+    "sex": "Female · 母",
+    "dob": "11 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E004",
+    "tab": "E 2026",
+    "code": "LÓ-E004",
+    "morph": "Zulu",
+    "recessive": "Het Ghost · 66% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "14 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E005",
+    "tab": "E 2026",
+    "code": "LÓ-E005",
+    "morph": "Zulu",
+    "recessive": "Het Ghost · 66% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "14 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E007",
+    "tab": "E 2026",
+    "code": "LÓ-E007",
+    "morph": "Whiteout Patty",
+    "recessive": "Het Oreo · 50% Het Amel Zulu",
+    "sex": "Male · 公",
+    "dob": "29 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E008",
+    "tab": "E 2026",
+    "code": "LÓ-E008",
+    "morph": "Banded",
+    "recessive": "Het Ghost Zulu · 66% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "30 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E009",
+    "tab": "E 2026",
+    "code": "LÓ-E009",
+    "morph": "Banded",
+    "recessive": "Het Ghost Zulu · 66% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "30 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E010",
+    "tab": "E 2026",
+    "code": "LÓ-E010",
+    "morph": "Whiteout Patty",
+    "recessive": "Het Oreo · 50% Het Amel Zulu",
+    "sex": "Female · 母",
+    "dob": "31 Jan 2025",
+    "status": "available"
+  },
+  {
+    "id": "E011",
+    "tab": "E 2026",
+    "code": "LÓ-E011",
+    "morph": "Whiteout Patty",
+    "recessive": "Het Oreo · 50% Het Amel Zulu",
+    "sex": "Female · 母",
+    "dob": "1 Feb 2025",
+    "status": "available"
+  },
+  {
+    "id": "E012",
+    "tab": "E 2026",
+    "code": "LÓ-E012",
+    "morph": "Whiteout Amel Patty",
+    "recessive": "60% Het Zulu",
+    "sex": "Female · 母",
+    "dob": "9 Feb 2025",
+    "status": "available"
+  },
+  {
+    "id": "E013",
+    "tab": "E 2026",
+    "code": "LÓ-E013",
+    "morph": "Patty",
+    "recessive": "Het Oreo · ph Ghost",
+    "sex": "Male · 公",
+    "dob": "10 Feb 2025",
+    "status": "available"
+  },
+  {
+    "id": "E014",
+    "tab": "E 2026",
+    "code": "LÓ-E014",
+    "morph": "Amel Oreo",
+    "recessive": "Het Zulu · 66% Het Patty",
+    "sex": "Female · 母",
+    "dob": "10 Feb 2026",
+    "status": "available"
+  },
+  {
+    "id": "E015",
+    "tab": "E 2026",
+    "code": "LÓ-E015",
+    "morph": "Zulu",
+    "recessive": "Het Ghost · 66% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "17 Feb 2025",
+    "status": "sold",
+    "video": "../../videos/E015.mp4",
+    "poster": "../../videos/E015-poster.jpg"
+  },
+  {
+    "id": "E016",
+    "tab": "E 2026",
+    "code": "LÓ-E016",
+    "morph": "Banded",
+    "recessive": "Het Ghost Zulu · 66% Het Oreo",
+    "sex": "Female · 母",
+    "dob": "17 Feb 2025",
+    "status": "available"
+  },
+  {
+    "id": "E017",
+    "tab": "E 2026",
+    "code": "LÓ-E017",
+    "morph": "Whiteout Zulu",
+    "recessive": "Het Oreo · 50% Het Ghost Patty",
+    "sex": "Female · 母",
+    "dob": "21 Feb 2025",
+    "status": "available"
+  },
+  {
+    "id": "E018",
+    "tab": "E 2026",
+    "code": "LÓ-E018",
+    "morph": "Whiteout Zulu",
+    "recessive": "Het Oreo · 50% Het Ghost Patty",
+    "sex": "Female · 母",
+    "dob": "21 Feb 2025",
+    "status": "available"
+  },
+  {
+    "id": "E019",
+    "tab": "E 2026",
+    "code": "LÓ-E019",
+    "morph": "Whiteout",
+    "recessive": "Het Oreo · 50% Het Amel Zulu",
+    "sex": "Male · 公",
+    "dob": "23 Feb 2025",
+    "status": "available"
+  },
+  {
+    "id": "E020",
+    "tab": "E 2026",
+    "code": "LÓ-E020",
+    "morph": "Whiteout Zulu",
+    "recessive": "Het Oreo · 50% Het Ghost Patty",
+    "sex": "Female · 母",
+    "dob": "7 Mar 2025",
+    "status": "available"
+  },
+  {
+    "id": "E021",
+    "tab": "E 2026",
+    "code": "LÓ-E021",
+    "morph": "Whiteout Zulu",
+    "recessive": "Het Oreo · 50% Het Ghost Patty",
+    "sex": "Female · 母",
+    "dob": "7 Mar 2025",
+    "status": "available"
+  },
+  {
+    "id": "E022",
+    "tab": "E 2026",
+    "code": "LÓ-E022",
+    "morph": "Oreo Patty",
+    "recessive": "50% Het Ghost",
+    "sex": "Female · 母",
+    "dob": "15 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E024",
+    "tab": "E 2026",
+    "code": "LÓ-E024",
+    "morph": "Stripe Whiteout Zulu",
+    "recessive": "50% Het Ghost Caramel",
+    "sex": "Male · 公",
+    "dob": "19 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E025",
+    "tab": "E 2026",
+    "code": "LÓ-E025",
+    "morph": "Whiteout Zulu",
+    "recessive": "50% Het Ghost Caramel",
+    "sex": "Male · 公",
+    "dob": "19 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E026",
+    "tab": "E 2026",
+    "code": "LÓ-E026",
+    "morph": "Whiteout Zulu",
+    "recessive": "Het Oreo · 50% Het Ghost Patty",
+    "sex": "Female · 母",
+    "dob": "20 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E027",
+    "tab": "E 2026",
+    "code": "LÓ-E027",
+    "morph": "Zulu",
+    "recessive": "Het Oreo · 50% Het Ghost Patty",
+    "sex": "Female · 母",
+    "dob": "21 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E028",
+    "tab": "E 2026",
+    "code": "LÓ-E028",
+    "morph": "Zulu",
+    "recessive": "50% Het Ghost Caramel",
+    "sex": "Female · 母",
+    "dob": "21 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E029",
+    "tab": "E 2026",
+    "code": "LÓ-E029",
+    "morph": "Zulu",
+    "recessive": "Het Oreo · 50% Het Ghost Patty",
+    "sex": "Male · 公",
+    "dob": "24 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E030",
+    "tab": "E 2026",
+    "code": "LÓ-E030",
+    "morph": "Zulu",
+    "recessive": "Het Oreo · 50% Het Ghost Patty",
+    "sex": "Male · 公",
+    "dob": "24 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E031",
+    "tab": "E 2026",
+    "code": "LÓ-E031",
+    "morph": "Oreo",
+    "recessive": "Het Patty · 50% Het Ghost",
+    "sex": "Female · 母",
+    "dob": "27 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E032",
+    "tab": "E 2026",
+    "code": "LÓ-E032",
+    "morph": "Whiteout Oreo Patty",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "28 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E033",
+    "tab": "E 2026",
+    "code": "LÓ-E033",
+    "morph": "Whiteout Zulu",
+    "recessive": "50% Het Ghost Caramel",
+    "sex": "Male · 公",
+    "dob": "1 Apr 2026",
+    "status": "available"
+  },
+  {
+    "id": "E034",
+    "tab": "E 2026",
+    "code": "LÓ-E034",
+    "morph": "Stripe Zulu",
+    "recessive": "50% Het Ghost Caramel",
+    "sex": "Male · 公",
+    "dob": "2 Apr 2026",
+    "status": "available"
+  },
+  {
+    "id": "E035",
+    "tab": "E 2026",
+    "code": "LÓ-E035",
+    "morph": "Stripe Whiteout",
+    "recessive": "Het Oreo Patty",
+    "sex": "Female · 母",
+    "dob": "14 Apr 2026",
+    "status": "available"
+  },
+  {
+    "id": "E036",
+    "tab": "E 2026",
+    "code": "LÓ-E036",
+    "morph": "Stripe Zulu",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "14 Apr 2026",
+    "status": "available"
+  },
+  {
+    "id": "E037",
+    "tab": "E 2026",
+    "code": "LÓ-E037",
+    "morph": "Stripe Zulu",
+    "recessive": "50% Het Ghost Caramel",
+    "sex": "Male · 公",
+    "dob": "15 Apr 2026",
+    "status": "available"
+  },
+  {
+    "id": "E038",
+    "tab": "E 2026",
+    "code": "LÓ-E038",
+    "morph": "Whiteout Oreo Patty",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "1 May 2026",
+    "status": "available"
+  },
+  {
+    "id": "E039",
+    "tab": "E 2026",
+    "code": "LÓ-E039",
+    "morph": "Stripe Zulu",
+    "recessive": "50% Het Ghost Caramel",
+    "sex": "Male · 公",
+    "dob": "1 May 2026",
+    "status": "available"
+  },
+  {
+    "id": "E040",
+    "tab": "E 2026",
+    "code": "LÓ-E040",
+    "morph": "Normal",
+    "recessive": "Het Oreo Ghost · 50% Het Patty Zulu",
+    "sex": "Male · 公",
+    "dob": "11 Jun 2026",
+    "status": "available"
+  },
+  {
+    "id": "E041",
+    "tab": "E 2026",
+    "code": "LÓ-E041",
+    "morph": "Stripe Whiteout Ghost",
+    "recessive": "Het Oreo · 60% Het Patty Zulu",
+    "sex": "Male · 公",
+    "dob": "11 Jun 2026",
+    "status": "available"
+  },
+  {
+    "id": "E042",
+    "tab": "E 2026",
+    "code": "LÓ-E042",
+    "morph": "Stripe Banded",
+    "recessive": "Het Oreo Ghost · 60% Het Patty Zulu",
+    "sex": "Male · 公",
+    "dob": "22 Jun 2026",
+    "status": "sold",
+    "video": "../../videos/E042.mp4",
+    "poster": "../../videos/E042-poster.jpg"
+  },
+  {
+    "id": "E043",
+    "tab": "E 2026",
+    "code": "LÓ-E043",
+    "morph": "Normal",
+    "recessive": "Het Oreo Ghost · 60% Het Patty Zulu",
+    "sex": "Male · 公",
+    "dob": "22 Jun 2026",
+    "status": "available"
+  },
+  {
+    "id": "E044",
+    "tab": "E 2026",
+    "code": "LÓ-E044",
+    "morph": "Patty",
+    "recessive": "Het Amel · 50% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "6 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E045",
+    "tab": "E 2026",
+    "code": "LÓ-E045",
+    "morph": "Whiteout Amel Patty",
+    "recessive": "50% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "6 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E046",
+    "tab": "E 2026",
+    "code": "LÓ-E046",
+    "morph": "Normal",
+    "recessive": "Het Oreo Ghost · 60% Het Patty Zulu",
+    "sex": "Male · 公",
+    "dob": "7 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E047",
+    "tab": "E 2026",
+    "code": "LÓ-E047",
+    "morph": "normal / w（待确认）",
+    "recessive": "Het Oreo Ghost · 60% Het Patty Zulu",
+    "sex": "Male · 公",
+    "dob": "8 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E048",
+    "tab": "E 2026",
+    "code": "LÓ-E048",
+    "morph": "Normal",
+    "recessive": "Het Amel · 50% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "16 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E049",
+    "tab": "E 2026",
+    "code": "LÓ-E049",
+    "morph": "Patty",
+    "recessive": "Het Amel · 50% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "17 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E050",
+    "tab": "E 2026",
+    "code": "LÓ-E050",
+    "morph": "Stripe Whiteout",
+    "recessive": "Het Oreo Ghost · 60% Het Patty Zulu",
+    "sex": "Male · 公",
+    "dob": "20 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E051",
+    "tab": "E 2026",
+    "code": "LÓ-E051",
+    "morph": "Normal",
+    "recessive": "Het Oreo Ghost · 60% Het Patty Zulu",
+    "sex": "Male · 公",
+    "dob": "20 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E052",
+    "tab": "E 2026",
+    "code": "LÓ-E052",
+    "morph": "Amel",
+    "recessive": "50% Het Zero Patty",
+    "sex": "Male · 公",
+    "dob": "23 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E053",
+    "tab": "E 2026",
+    "code": "LÓ-E053",
+    "morph": "Patty",
+    "recessive": "Het Amel · 50% Het Oreo",
+    "sex": "Female · 母",
+    "dob": "9 Aug 2026",
+    "status": "available"
+  },
+  {
+    "id": "E054",
+    "tab": "E 2026",
+    "code": "LÓ-E054",
+    "morph": "Amel Patty",
+    "recessive": "50% Het Oreo",
+    "sex": "Female · 母",
+    "dob": "10 Aug 2026",
+    "status": "available"
+  },
+  {
+    "id": "E055",
+    "tab": "E 2026",
+    "code": "LÓ-E055",
+    "morph": "Stripe Normal",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "5 Feb 2026",
+    "status": "available"
+  },
+  {
+    "id": "E056",
+    "tab": "E 2026",
+    "code": "LÓ-E056",
+    "morph": "Normal",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "5 Feb 2026",
+    "status": "available"
+  },
+  {
+    "id": "E057",
+    "tab": "E 2026",
+    "code": "LÓ-E057",
+    "morph": "Normal",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "15 Feb 2026",
+    "status": "available"
+  },
+  {
+    "id": "E058",
+    "tab": "E 2026",
+    "code": "LÓ-E058",
+    "morph": "Normal",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "15 Feb 2026",
+    "status": "available"
+  },
+  {
+    "id": "E059",
+    "tab": "E 2026",
+    "code": "LÓ-E059",
+    "morph": "Oreo",
+    "recessive": "Het Patty · 66% Het Amel",
+    "sex": "Male · 公",
+    "dob": "30 Jun 2026",
+    "status": "sold"
+  },
+  {
+    "id": "E060",
+    "tab": "E 2026",
+    "code": "LÓ-E060",
+    "morph": "Stripe Amel",
+    "recessive": "Het Oreo · 66% Het Patty",
+    "sex": "Male · 公",
+    "dob": "16 Jun 2026",
+    "status": "available"
+  },
+  {
+    "id": "E061",
+    "tab": "E 2026",
+    "code": "LÓ-E061",
+    "morph": "Stripe Oreo Zulu",
+    "recessive": "Het Ghost",
+    "sex": "Male · 公",
+    "dob": "15 Jun 2026",
+    "status": "available"
+  },
+  {
+    "id": "E062",
+    "tab": "E 2026",
+    "code": "LÓ-E062",
+    "morph": "Whiteout Oreo",
+    "recessive": "Het Ghost · 66% Het Caramel",
+    "sex": "Male · 公",
+    "dob": "9 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E063",
+    "tab": "E 2026",
+    "code": "LÓ-E063",
+    "morph": "Whiteout",
+    "recessive": "50% Het Ghost Patty",
+    "sex": "Male · 公",
+    "dob": "26 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E064",
+    "tab": "E 2026",
+    "code": "LÓ-E064",
+    "morph": "Oreo",
+    "recessive": "Het Patty · 66% Het Ghost",
+    "sex": "Female · 母",
+    "dob": "27 May 2026",
+    "status": "available"
+  },
+  {
+    "id": "E065",
+    "tab": "E 2026",
+    "code": "LÓ-E065",
+    "morph": "Stripe Amel",
+    "recessive": "50% Het Patty",
+    "sex": "Female · 母",
+    "dob": "13 Feb 2026",
+    "status": "available"
+  },
+  {
+    "id": "E066",
+    "tab": "E 2026",
+    "code": "LÓ-E066",
+    "morph": "Whiteout Amel Patty",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "11 Jan 2026",
+    "status": "available"
+  },
+  {
+    "id": "E067",
+    "tab": "E 2026",
+    "code": "LÓ-E067",
+    "morph": "Stripe Whiteout",
+    "recessive": "Het Oreo Ghost · 60% Het Patty Zulu",
+    "sex": "Female · 母",
+    "dob": "22 Aug 2026",
+    "status": "available"
+  },
+  {
+    "id": "E068",
+    "tab": "E 2026",
+    "code": "LÓ-E068",
+    "morph": "Patty",
+    "recessive": "Het Amel · 50% Het Oreo",
+    "sex": "Female · 母",
+    "dob": "23 Aug 2026",
+    "status": "available"
+  },
+  {
+    "id": "E069",
+    "tab": "E 2026",
+    "code": "LÓ-E069",
+    "morph": "Normal",
+    "recessive": "Het Patty Amel · 50% Het Oreo",
+    "sex": "Female · 母",
+    "dob": "23 Aug 2026",
+    "status": "available"
+  },
+  {
+    "id": "E070",
+    "tab": "E 2026",
+    "code": "LÓ-E070",
+    "morph": "Whiteout Amel Patty",
+    "recessive": "50% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "27 Aug 2026",
+    "status": "available"
+  },
+  {
+    "id": "E071",
+    "tab": "E 2026",
+    "code": "LÓ-E071",
+    "morph": "Whiteout Amel Patty",
+    "recessive": "50% Het Oreo",
+    "sex": "Male · 公",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "E072",
+    "tab": "E 2026",
+    "code": "LÓ-E072",
+    "morph": "Amel",
+    "recessive": "50% Het Zero Patty",
+    "sex": "Female · 母",
+    "dob": "—",
+    "status": "available"
+  },
+  {
+    "id": "E073",
+    "tab": "E 2026",
+    "code": "LÓ-E073",
+    "morph": "Stripe Zulu",
+    "recessive": "66% Het Oreo Caramel",
+    "sex": "Male · 公",
+    "dob": "24 Jun 2026",
+    "status": "available"
+  },
+  {
+    "id": "E074",
+    "tab": "E 2026",
+    "code": "LÓ-E074",
+    "morph": "Stripe Zulu",
+    "recessive": "66% Het Oreo Caramel",
+    "sex": "Male · 公",
+    "dob": "15 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E075",
+    "tab": "E 2026",
+    "code": "LÓ-E075",
+    "morph": "Stripe Amel",
+    "recessive": "50% Het Zero Patty",
+    "sex": "Male · 公",
+    "dob": "30 Aug 2026",
+    "status": "available"
+  },
+  {
+    "id": "E076",
+    "tab": "E 2026",
+    "code": "LÓ-E076",
+    "morph": "Whiteout Oreo Zulu",
+    "recessive": "50% Het Patty",
+    "sex": "Female · 母",
+    "dob": "15 Dec 2025",
+    "status": "available"
+  },
+  {
+    "id": "E077",
+    "tab": "E 2026",
+    "code": "LÓ-E077",
+    "morph": "Stripe Ghost Oreo Zulu",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "28 Oct 2025",
+    "status": "available"
+  },
+  {
+    "id": "E078",
+    "tab": "E 2026",
+    "code": "LÓ-E078",
+    "morph": "Stripe Whiteout Amel",
+    "recessive": "50% Het Patty",
+    "sex": "Male · 公",
+    "dob": "24 Dec 2025",
+    "status": "available"
+  },
+  {
+    "id": "E079",
+    "tab": "E 2026",
+    "code": "LÓ-E079",
+    "morph": "Snow（待确认）",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "16 Jan 2026",
+    "status": "available"
+  },
+  {
+    "id": "E080",
+    "tab": "E 2026",
+    "code": "LÓ-E080",
+    "morph": "Oreo",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "3 Jan 2026",
+    "status": "available"
+  },
+  {
+    "id": "E081",
+    "tab": "E 2026",
+    "code": "LÓ-E081",
+    "morph": "Oreo Zero",
+    "recessive": "—",
+    "sex": "Unsexed · 待定",
+    "dob": "25 Jan 2026",
+    "status": "available"
+  },
+  {
+    "id": "E082",
+    "tab": "E 2026",
+    "code": "LÓ-E082",
+    "morph": "Amel",
+    "recessive": "50% Het Zero Patty",
+    "sex": "Male · 公",
+    "dob": "13 Sep 2026",
+    "status": "available"
+  },
+  {
+    "id": "E083",
+    "tab": "E 2026",
+    "code": "LÓ-E083",
+    "morph": "Amel Patty",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "30 Jul 2026",
+    "status": "available"
+  },
+  {
+    "id": "E084",
+    "tab": "E 2026",
+    "code": "LÓ-E084",
+    "morph": "Stripe Amel",
+    "recessive": "50% Het Zero Patty",
+    "sex": "Male · 公",
+    "dob": "27 Sep 2026",
+    "status": "available"
+  },
+  {
+    "id": "E085",
+    "tab": "E 2026",
+    "code": "LÓ-E085",
+    "morph": "Stripe Whiteout Patty",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "28 Sep 2026",
+    "status": "available"
+  },
+  {
+    "id": "E086",
+    "tab": "E 2026",
+    "code": "LÓ-E086",
+    "morph": "Oreo Zulu",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "30 Sep 2026",
+    "status": "available"
+  },
+  {
+    "id": "E087",
+    "tab": "E 2026",
+    "code": "LÓ-E087",
+    "morph": "Patty",
+    "recessive": "Het Oreo · 50% Het Amel Zulu",
+    "sex": "Male · 公",
+    "dob": "15 Oct 2026",
+    "status": "available"
+  },
+  {
+    "id": "E088",
+    "tab": "E 2026",
+    "code": "LÓ-E088",
+    "morph": "Stripe Whiteout Zulu",
+    "recessive": "50% Het Ghost Oreo",
+    "sex": "Female · 母",
+    "dob": "20 Oct 2026",
+    "status": "available"
+  },
+  {
+    "id": "E091",
+    "tab": "E 2026",
+    "code": "LÓ-E091",
+    "morph": "Whiteout Oreo Patty",
+    "recessive": "Het Ghost",
+    "sex": "Female · 母",
+    "dob": "19 Mar 2026",
+    "status": "available"
+  },
+  {
+    "id": "E095",
+    "tab": "E 2026",
+    "code": "LÓ-E095",
+    "morph": "Stripe Ghost Oreo",
+    "recessive": "Het Patty",
+    "sex": "Male · 公",
+    "dob": "11 Aug 2026",
+    "status": "available"
+  },
+  {
+    "id": "E097",
+    "tab": "E 2026",
+    "code": "LÓ-E097",
+    "morph": "Amel Oreo Patty",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "24 May 2026",
+    "status": "available"
+  },
+  {
+    "id": "E098",
+    "tab": "E 2026",
+    "code": "LÓ-E098",
+    "morph": "Amel Oreo Patty",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "5 Jun 2026",
+    "status": "available"
+  },
+  {
+    "id": "E094",
+    "tab": "E 2026",
+    "code": "LÓ-E094",
+    "morph": "Patty",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "6 Nov 2026",
+    "status": "available"
+  },
+  {
+    "id": "E089",
+    "tab": "E 2026",
+    "code": "LÓ-E089",
+    "morph": "Stripe Ghost Oreo Patty",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "22 Aug 2026",
+    "status": "sold"
+  },
+  {
+    "id": "E096",
+    "tab": "E 2026",
+    "code": "LÓ-E096",
+    "morph": "Patty",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "7 Nov 2026",
+    "status": "available"
+  },
+  {
+    "id": "E100",
+    "tab": "E 2026",
+    "code": "LÓ-E100",
+    "morph": "—",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "19 Nov 2026",
+    "status": "available"
+  },
+  {
+    "id": "E101",
+    "tab": "E 2026",
+    "code": "LÓ-E101",
+    "morph": "—",
+    "recessive": "—",
+    "sex": "Female · 母",
+    "dob": "20 Nov 2026",
+    "status": "available"
+  },
+  {
+    "id": "E102",
+    "tab": "E 2026",
+    "code": "LÓ-E102",
+    "morph": "—",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "21 Nov 2026",
+    "status": "available"
+  },
+  {
+    "id": "E103",
+    "tab": "E 2026",
+    "code": "LÓ-E103",
+    "morph": "—",
+    "recessive": "—",
+    "sex": "Male · 公",
+    "dob": "21 Nov 2026",
+    "status": "available"
+  },
+  {
+    "id": "E104",
+    "tab": "E 2026",
+    "code": "LÓ-E104",
+    "morph": "Stripe Whiteout Amel",
+    "recessive": "Het Patty",
+    "sex": "Female · 母",
+    "dob": "31 Jul 2026",
+    "status": "sold"
+  },
+  {
+    "id": "E105",
+    "tab": "E 2026",
+    "code": "LÓ-E105",
+    "morph": "Stripe Whiteout Amel",
+    "recessive": "50% Het Patty",
+    "sex": "Female · 母",
+    "dob": "28 May 2026",
+    "status": "available"
+  },
+  {
+    "id": "E106",
+    "tab": "E 2026",
+    "code": "LÓ-E106",
+    "morph": "Stripe Whiteout",
+    "recessive": "Het Oreo Patty · 66% Het Ghost",
+    "sex": "Female · 母",
+    "dob": "27 May 2026",
+    "status": "available"
+  },
+  {
+    "id": "E108",
+    "tab": "E 2026",
+    "code": "LÓ-E108",
+    "morph": "Stripe Oreo Zero",
+    "recessive": "Het Patty · 66% Het Ghost",
+    "sex": "Male · 公",
+    "dob": "15 Sep 2026",
+    "status": "available",
+    "video": "../../videos/E108.mp4",
+    "poster": "../../videos/E108-poster.jpg"
+  }
+]

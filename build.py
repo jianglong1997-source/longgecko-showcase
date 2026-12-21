@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""LongGecko showcase generator (single source of truth: data/geckos.json).
+
+Usage:  python3 build.py
+Generates data/geckos.js, g/<ID>/index.html and g/<id>/index.html (lowercase redirect)
+for every gecko in data/geckos.json. Never writes prices or customer info.
+"""  
+import html, json, os, re, sys
+from urllib.parse import quote
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BASE = "https://jianglong1997-source.github.io/longgecko-showcase"
+VERSION = "202612211115"
+WA_PHONE = "60135525212"
+LOGO_OG = BASE + "/assets/logo.png"
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+def clean_het(s):
+    # Never show "100%" before Het; keep partial percentages (50%, 60%, 66% ...).
+    return re.sub(r"\b100\s*%\s*(?=het)", "", str(s), flags=re.I)
+
+def is_sold(g):
+    return str(g.get("status", "")).strip().lower() == "sold"
+
+def wa_href(code):
+    msg = "Hi LongGecko, I'd like to inquire about " + code
+    return "https://wa.me/" + WA_PHONE + "?text=" + quote(msg, safe="")
+
+def og_image(g):
+    if g.get("poster"):
+        return BASE + "/" + g["poster"].replace("../../", ""), True
+    return LOGO_OG, False
+
+def og_desc(g):
+    parts = [g.get("morph", ""), g.get("recessive", "")]
+    parts = [clean_het(p) for p in parts if p and p != "—"]
+    sx = str(g.get("sex", "")).split(" · ")[0]
+    if sx:
+        parts.append(sx)
+    return " · ".join(parts) if parts else "LongGecko 肥尾守宫"
+
+def meta_block(g, gid):
+    url = f"{BASE}/g/{gid}/"
+    img, has_poster = og_image(g)
+    code = g["code"]
+    lines = [
+        f'<meta property="og:title" content="{esc(code)} · LongGecko">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:description" content="{esc(og_desc(g))}">',
+        f'<meta property="og:image" content="{img}">',
+    ]
+    if has_poster:
+        lines += ['<meta property="og:image:width" content="720">', '<meta property="og:image:height" content="1280">']
+    lines += [
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:image" content="{img}">',
+        f'<link rel="canonical" href="{url}">',
+    ]
+    return "\n".join(lines)
+
+PLACEHOLDER = """<div class="video-placeholder" role="img" aria-label="实拍影片即将补上 · Video Coming Soon">
+        <span class="ph-frame" aria-hidden="true"></span>
+        <img class="ph-logo" src="../../assets/logo.png" alt="LongGecko">
+        <div class="ph-line" aria-hidden="true"></div>
+        <p class="ph-zh">实拍影片即将补上</p>
+        <p class="ph-en">Video Coming Soon</p>
+      </div>"""  
+
+def media_block(g):
+    if g.get("video"):
+        poster = f' poster="{esc(g["poster"])}"' if g.get("poster") else ""
+        return (f'<video id="video" controls playsinline webkit-playsinline preload="metadata"{poster}>\n'
+                f'        <source src="{esc(g["video"])}" type="video/mp4">\n'
+                f'      </video>')
+    return PLACEHOLDER
+
+def page(g):
+    gid = g["id"]
+    sold = is_sold(g)
+    status_txt = "Sold Out · 已售" if sold else "Available · 在售"
+    if sold:
+        cta = '<button type="button" class="btn btn-sold" disabled aria-disabled="true">Sold Out · 已售</button>'
+    else:
+        cta = f'<a class="btn btn-wa" href="{wa_href(g["code"])}">WhatsApp 咨询 · Inquire on WhatsApp</a>'
+    morph = clean_het(g.get("morph", "—")) or "—"
+    rec = clean_het(g.get("recessive", "—")) or "—"
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121214">
+<title>{esc(g["code"])} · LongGecko</title>
+{meta_block(g, gid)}
+<link rel="icon" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v={VERSION}">
+</head>
+<body data-gecko="{gid}">
+<main class="page">
+  <header class="topbar">
+    <img class="logo" src="../../assets/logo.png" alt="LongGecko">
+    <span id="pill" class="pill {"sold" if sold else "available"}">{status_txt}</span>
+  </header>
+
+  <section class="showcase">
+    <div class="video-wrap">
+      {media_block(g)}
+    </div>
+
+    <article class="card">
+      <p class="kicker">LongGecko · 肥尾守宫</p>
+      <h1 class="code" id="code">{esc(g["code"])}</h1>
+      <p class="morph" id="morph">{esc(morph)}</p>
+      <p class="recessive" id="recessive">{esc(rec)}</p>
+      <div class="goldbar"></div>
+      <dl class="rows">
+        <div class="row"><dt>CODE:</dt><dd id="r-code">{esc(g["code"])}</dd></div>
+        <div class="row"><dt>MORPH:</dt><dd id="r-morph">{esc(morph)}</dd></div>
+        <div class="row"><dt>GENES:</dt><dd id="r-recessive">{esc(rec)}</dd></div>
+        <div class="row"><dt>Sex:</dt><dd id="r-sex">{esc(g.get("sex", "Unsexed · 待定"))}</dd></div>
+        <div class="row"><dt>DOB:</dt><dd id="r-dob">{esc(g.get("dob", "—"))}</dd></div>
+        <div class="row"><dt>Status:</dt><dd id="r-status">{status_txt}</dd></div>
+      </dl>
+      <div class="cta" id="cta">{cta}</div>
+    </article>
+  </section>
+
+  <p class="foot">LONGGECKO</p>
+</main>
+<script src="../../data/config.js?v={VERSION}"></script>
+<script src="../../data/geckos.js?v={VERSION}"></script>
+<script src="../../assets/gecko.js?v={VERSION}"></script>
+</body>
+</html>
+"""  
+
+def redirect(g):
+    gid = g["id"]
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>{esc(g["code"])} · LongGecko</title>
+{meta_block(g, gid)}
+<meta http-equiv="refresh" content="0; url=../{gid}/">
+<script>location.replace("../{gid}/" + location.search + location.hash);</script>
+</head>
+<body style="background:#121214"></body>
+</html>
+"""  
+
+def js_str(s):
+    return json.dumps(str(s), ensure_ascii=False)
+
+def geckos_js(data):
+    out = ["// LongGecko individual showcase data (generated by build.py from data/geckos.json).",
+           '// status: "sold" -> disabled "Sold Out · 已售" button; "available" -> WhatsApp inquiry button.',
+           '// Never write prices here. Never write "100%" before "Het".',
+           "window.LG_GECKOS = {"]
+    entries = []
+    for g in data:
+        fields = [("code", g["code"]), ("morph", clean_het(g.get("morph", "—"))),
+                  ("recessive", clean_het(g.get("recessive", "—"))), ("sex", g.get("sex", "")),
+                  ("dob", g.get("dob", "—")), ("status", "sold" if is_sold(g) else "available")]
+        if g.get("video"):
+            fields.append(("video", g["video"]))
+        if g.get("poster"):
+            fields.append(("poster", g["poster"]))
+        body = ",\n".join(f"    {k}: {js_str(v)}" for k, v in fields)
+        entries.append(f'  {js_str(g["id"])}: {{\n{body}\n  }}')
+    out.append(",\n".join(entries))
+    out.append("};\n")
+    return "\n".join(out)
+
+def main():
+    with open(os.path.join(ROOT, "data", "geckos.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    seen = set()
+    for g in data:
+        gid = g["id"]
+        if not re.fullmatch(r"[A-Z]+\d+", gid):
+            sys.exit(f"Bad id: {gid!r}")
+        if gid.lower() in seen:
+            sys.exit(f"Duplicate slug: {gid}")
+        seen.add(gid.lower())
+        if g.get("video") and not os.path.exists(os.path.join(ROOT, g["video"].replace("../../", ""))):
+            sys.exit(f"Missing video file for {gid}: {g['video']}")
+    with open(os.path.join(ROOT, "data", "geckos.js"), "w", encoding="utf-8") as f:
+        f.write(geckos_js(data))
+    for g in data:
+        for slug, content in ((g["id"], page(g)), (g["id"].lower(), redirect(g))):
+            d = os.path.join(ROOT, "g", slug)
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+                f.write(content)
+    n_sold = sum(is_sold(g) for g in data)
+    print(f"Built {len(data)} geckos ({len(data)-n_sold} available, {n_sold} sold), {2*len(data)} pages.")
+
+if __name__ == "__main__":
+    main()

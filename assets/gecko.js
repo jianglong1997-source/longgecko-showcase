@@ -5,15 +5,35 @@
   if (!g) { return; }
 
   function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+  // Never show "100%" before Het (partial percentages like 50%/60%/66% stay).
+  function cleanHet(t) { return String(t == null ? "" : t).replace(/\b100\s*%\s*(?=het)/gi, ""); }
   set("code", g.code);
-  set("morph", g.morph);
-  set("recessive", g.recessive);
+  set("morph", cleanHet(g.morph));
+  set("recessive", cleanHet(g.recessive));
   set("r-code", g.code);
-  set("r-morph", g.morph);
-  set("r-recessive", g.recessive);
+  set("r-morph", cleanHet(g.morph));
+  set("r-recessive", cleanHet(g.recessive));
   set("r-sex", g.sex);
   set("r-dob", g.dob);
 
+  // No video yet -> the page shows the "Video Coming Soon" placeholder.
+  // If a video is later added to the data, swap the placeholder for the real player.
+  var wrap = document.querySelector(".video-wrap");
+  var ph = wrap ? wrap.querySelector(".video-placeholder") : null;
+  if (wrap && ph && g.video) {
+    var nv = document.createElement("video");
+    nv.id = "video";
+    nv.controls = true;
+    nv.setAttribute("playsinline", "");
+    nv.setAttribute("webkit-playsinline", "");
+    nv.preload = "metadata";
+    if (g.poster) nv.setAttribute("poster", g.poster);
+    var ns = document.createElement("source");
+    ns.src = g.video;
+    ns.type = "video/mp4";
+    nv.appendChild(ns);
+    wrap.replaceChild(nv, ph);
+  }
   var video = document.getElementById("video");
   if (video) {
     if (g.poster) video.setAttribute("poster", g.poster);
