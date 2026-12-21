@@ -21,7 +21,8 @@
     if (src && g.video) { src.src = g.video; video.load(); }
   }
 
-  var sold = g.status === "sold";
+  // Case-insensitive: "Sold", "SOLD", " sold " all count as sold.
+  var sold = String(g.status || "").trim().toLowerCase() === "sold";
   var pill = document.getElementById("pill");
   if (pill) {
     pill.className = "pill " + (sold ? "sold" : "available");
@@ -41,17 +42,14 @@
     b.textContent = "Sold Out · 已售";
     cta.appendChild(b);
   } else {
-    var phone = String(cfg.WHATSAPP_PHONE || "").replace(/[^0-9]/g, "");
+    var phone = String(cfg.WHATSAPP_PHONE || "60135525212").replace(/[^0-9]/g, "");
+    // Always WhatsApp: fall back to the LongGecko number if config.js is missing/stale. Never Linktree.
+    if (!phone) phone = "60135525212";
     var a = document.createElement("a");
     a.className = "btn btn-wa";
-    a.target = "_blank";
     a.rel = "noopener";
-    if (phone) {
-      var msg = String(cfg.WHATSAPP_MESSAGE || "Hi LongGecko, I'd like to inquire about {code}").replace("{code}", g.code);
-      a.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
-    } else {
-      a.href = cfg.LINKTREE_URL || "https://linktr.ee/jianglong1997";
-    }
+    var msg = String(cfg.WHATSAPP_MESSAGE || "Hi LongGecko, I'd like to inquire about {code}").replace("{code}", g.code);
+    a.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
     a.textContent = "WhatsApp 咨询 · Inquire on WhatsApp";
     cta.appendChild(a);
   }
