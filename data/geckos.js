@@ -12,7 +12,7 @@ window.LG_GECKOS = {
   },
   "E002": {
     code: "LÓ-E002",
-    morph: "Banded",
+    morph: "Classic（原色）",
     recessive: "Het Ghost Zulu · 66% Het Oreo",
     sex: "Female · 母",
     dob: "3 Jan 2025",
@@ -52,7 +52,7 @@ window.LG_GECKOS = {
   },
   "E008": {
     code: "LÓ-E008",
-    morph: "Banded",
+    morph: "Classic（原色）",
     recessive: "Het Ghost Zulu · 66% Het Oreo",
     sex: "Male · 公",
     dob: "30 Jan 2025",
@@ -60,7 +60,7 @@ window.LG_GECKOS = {
   },
   "E009": {
     code: "LÓ-E009",
-    morph: "Banded",
+    morph: "Classic（原色）",
     recessive: "Het Ghost Zulu · 66% Het Oreo",
     sex: "Male · 公",
     dob: "30 Jan 2025",
@@ -118,7 +118,7 @@ window.LG_GECKOS = {
   },
   "E016": {
     code: "LÓ-E016",
-    morph: "Banded",
+    morph: "Classic（原色）",
     recessive: "Het Ghost Zulu · 66% Het Oreo",
     sex: "Female · 母",
     dob: "17 Feb 2025",
@@ -130,7 +130,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 50% Het Ghost Patty",
     sex: "Female · 母",
     dob: "21 Feb 2025",
-    status: "available"
+    status: "available",
+    video: "../../videos/E017.mp4",
+    poster: "../../videos/E017-poster.jpg"
   },
   "E018": {
     code: "LÓ-E018",
@@ -162,7 +164,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 50% Het Ghost Patty",
     sex: "Female · 母",
     dob: "7 Mar 2025",
-    status: "available"
+    status: "available",
+    video: "../../videos/E021.mp4",
+    poster: "../../videos/E021-poster.jpg"
   },
   "E022": {
     code: "LÓ-E022",
@@ -174,7 +178,7 @@ window.LG_GECKOS = {
   },
   "E024": {
     code: "LÓ-E024",
-    morph: "Stripe Whiteout Zulu",
+    morph: "Whiteout Stripe Zulu",
     recessive: "50% Het Ghost Caramel",
     sex: "Male · 公",
     dob: "19 Mar 2026",
@@ -202,7 +206,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 50% Het Ghost Patty",
     sex: "Female · 母",
     dob: "21 Mar 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E027.mp4",
+    poster: "../../videos/E027-poster.jpg"
   },
   "E028": {
     code: "LÓ-E028",
@@ -210,7 +216,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Ghost Caramel",
     sex: "Female · 母",
     dob: "21 Mar 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E028.mp4",
+    poster: "../../videos/E028-poster.jpg"
   },
   "E029": {
     code: "LÓ-E029",
@@ -218,7 +226,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 50% Het Ghost Patty",
     sex: "Male · 公",
     dob: "24 Mar 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E029.mp4",
+    poster: "../../videos/E029-poster.jpg"
   },
   "E030": {
     code: "LÓ-E030",
@@ -262,7 +272,7 @@ window.LG_GECKOS = {
   },
   "E035": {
     code: "LÓ-E035",
-    morph: "Stripe Whiteout",
+    morph: "Whiteout Stripe",
     recessive: "Het Oreo Patty",
     sex: "Female · 母",
     dob: "14 Apr 2026",
@@ -302,7 +312,7 @@ window.LG_GECKOS = {
   },
   "E040": {
     code: "LÓ-E040",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "Het Oreo Ghost · 50% Het Patty Zulu",
     sex: "Male · 公",
     dob: "11 Jun 2026",
@@ -310,7 +320,7 @@ window.LG_GECKOS = {
   },
   "E041": {
     code: "LÓ-E041",
-    morph: "Stripe Whiteout Ghost",
+    morph: "Whiteout Stripe Ghost",
     recessive: "Het Oreo · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "11 Jun 2026",
@@ -318,7 +328,7 @@ window.LG_GECKOS = {
   },
   "E042": {
     code: "LÓ-E042",
-    morph: "Stripe Banded",
+    morph: "Stripe Classic（原色）",
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "22 Jun 2026",
@@ -328,7 +338,7 @@ window.LG_GECKOS = {
   },
   "E043": {
     code: "LÓ-E043",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "22 Jun 2026",
@@ -348,19 +358,23 @@ window.LG_GECKOS = {
     recessive: "50% Het Oreo",
     sex: "Male · 公",
     dob: "6 Jul 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E045.mp4",
+    poster: "../../videos/E045-poster.jpg"
   },
   "E046": {
     code: "LÓ-E046",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "7 Jul 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E046.mp4",
+    poster: "../../videos/E046-poster.jpg"
   },
   "E047": {
     code: "LÓ-E047",
-    morph: "normal / w（待确认）",
+    morph: "Classic（原色） / w（待确认）",
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "8 Jul 2026",
@@ -368,7 +382,7 @@ window.LG_GECKOS = {
   },
   "E048": {
     code: "LÓ-E048",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "Het Amel · 50% Het Oreo",
     sex: "Male · 公",
     dob: "16 Jul 2026",
@@ -380,11 +394,13 @@ window.LG_GECKOS = {
     recessive: "Het Amel · 50% Het Oreo",
     sex: "Male · 公",
     dob: "17 Jul 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E049.mp4",
+    poster: "../../videos/E049-poster.jpg"
   },
   "E050": {
     code: "LÓ-E050",
-    morph: "Stripe Whiteout",
+    morph: "Whiteout Stripe",
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "20 Jul 2026",
@@ -392,11 +408,13 @@ window.LG_GECKOS = {
   },
   "E051": {
     code: "LÓ-E051",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "20 Jul 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E051.mp4",
+    poster: "../../videos/E051-poster.jpg"
   },
   "E052": {
     code: "LÓ-E052",
@@ -404,7 +422,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Zero Patty",
     sex: "Male · 公",
     dob: "23 Jul 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E052.mp4",
+    poster: "../../videos/E052-poster.jpg"
   },
   "E053": {
     code: "LÓ-E053",
@@ -424,7 +444,7 @@ window.LG_GECKOS = {
   },
   "E055": {
     code: "LÓ-E055",
-    morph: "Stripe Normal",
+    morph: "Stripe Classic（原色）",
     recessive: "—",
     sex: "Male · 公",
     dob: "5 Feb 2026",
@@ -432,15 +452,17 @@ window.LG_GECKOS = {
   },
   "E056": {
     code: "LÓ-E056",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "—",
     sex: "Male · 公",
     dob: "5 Feb 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E056.mp4",
+    poster: "../../videos/E056-poster.jpg"
   },
   "E057": {
     code: "LÓ-E057",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "—",
     sex: "Male · 公",
     dob: "15 Feb 2026",
@@ -448,11 +470,13 @@ window.LG_GECKOS = {
   },
   "E058": {
     code: "LÓ-E058",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "—",
     sex: "Male · 公",
     dob: "15 Feb 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E058.mp4",
+    poster: "../../videos/E058-poster.jpg"
   },
   "E059": {
     code: "LÓ-E059",
@@ -468,7 +492,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 66% Het Patty",
     sex: "Male · 公",
     dob: "16 Jun 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E060.mp4",
+    poster: "../../videos/E060-poster.jpg"
   },
   "E061": {
     code: "LÓ-E061",
@@ -484,7 +510,9 @@ window.LG_GECKOS = {
     recessive: "Het Ghost · 66% Het Caramel",
     sex: "Male · 公",
     dob: "9 Mar 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E062.mp4",
+    poster: "../../videos/E062-poster.jpg"
   },
   "E063": {
     code: "LÓ-E063",
@@ -520,7 +548,7 @@ window.LG_GECKOS = {
   },
   "E067": {
     code: "LÓ-E067",
-    morph: "Stripe Whiteout",
+    morph: "Whiteout Stripe",
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Female · 母",
     dob: "22 Aug 2026",
@@ -536,7 +564,7 @@ window.LG_GECKOS = {
   },
   "E069": {
     code: "LÓ-E069",
-    morph: "Normal",
+    morph: "Classic（原色）",
     recessive: "Het Patty Amel · 50% Het Oreo",
     sex: "Female · 母",
     dob: "23 Aug 2026",
@@ -564,7 +592,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Zero Patty",
     sex: "Female · 母",
     dob: "—",
-    status: "available"
+    status: "available",
+    video: "../../videos/E072.mp4",
+    poster: "../../videos/E072-poster.jpg"
   },
   "E073": {
     code: "LÓ-E073",
@@ -580,7 +610,9 @@ window.LG_GECKOS = {
     recessive: "66% Het Oreo Caramel",
     sex: "Male · 公",
     dob: "15 Jul 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E074.mp4",
+    poster: "../../videos/E074-poster.jpg"
   },
   "E075": {
     code: "LÓ-E075",
@@ -608,7 +640,7 @@ window.LG_GECKOS = {
   },
   "E078": {
     code: "LÓ-E078",
-    morph: "Stripe Whiteout Amel",
+    morph: "Whiteout Stripe Amel",
     recessive: "50% Het Patty",
     sex: "Male · 公",
     dob: "24 Dec 2025",
@@ -664,7 +696,7 @@ window.LG_GECKOS = {
   },
   "E085": {
     code: "LÓ-E085",
-    morph: "Stripe Whiteout Patty",
+    morph: "Whiteout Stripe Patty",
     recessive: "—",
     sex: "Male · 公",
     dob: "28 Sep 2026",
@@ -688,7 +720,7 @@ window.LG_GECKOS = {
   },
   "E088": {
     code: "LÓ-E088",
-    morph: "Stripe Whiteout Zulu",
+    morph: "Whiteout Stripe Zulu",
     recessive: "50% Het Ghost Oreo",
     sex: "Female · 母",
     dob: "20 Oct 2026",
@@ -784,7 +816,7 @@ window.LG_GECKOS = {
   },
   "E104": {
     code: "LÓ-E104",
-    morph: "Stripe Whiteout Amel",
+    morph: "Whiteout Stripe Amel",
     recessive: "Het Patty",
     sex: "Female · 母",
     dob: "31 Jul 2026",
@@ -792,15 +824,17 @@ window.LG_GECKOS = {
   },
   "E105": {
     code: "LÓ-E105",
-    morph: "Stripe Whiteout Amel",
+    morph: "Whiteout Stripe Amel",
     recessive: "50% Het Patty",
     sex: "Female · 母",
     dob: "28 May 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E105.mp4",
+    poster: "../../videos/E105-poster.jpg"
   },
   "E106": {
     code: "LÓ-E106",
-    morph: "Stripe Whiteout",
+    morph: "Whiteout Stripe",
     recessive: "Het Oreo Patty · 66% Het Ghost",
     sex: "Female · 母",
     dob: "27 May 2026",

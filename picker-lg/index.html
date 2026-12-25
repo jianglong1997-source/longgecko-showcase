@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121214">
+<title>LongGecko 内部选守宫总览（自用）</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.pk{max-width:980px;margin:0 auto;padding:18px 14px 60px;
+  padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px))}
+.pk-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pk-head img{height:44px;width:auto}
+.pk-head h1{margin:0;font-size:clamp(17px,3.6vw,22px);font-weight:600;letter-spacing:.02em}
+.pk-head h1 span{display:block;color:var(--gold-soft);font-size:12px;font-weight:500;letter-spacing:.14em;margin-top:2px}
+.pk-bar{position:sticky;top:0;z-index:20;background:rgba(18,18,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.pk-search{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(212,175,55,.35);background:#0E0E10;color:var(--text);
+  font:inherit;font-size:16px;padding:8px 14px;outline:none}
+.pk-search:focus{border-color:var(--gold)}
+.pk-filters{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.pk-group{display:flex;flex-wrap:wrap;gap:6px}
+.pk-pill{appearance:none;border:1px solid rgba(212,175,55,.32);background:transparent;color:var(--muted);border-radius:999px;
+  padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.pk-pill[aria-pressed="true"]{background:rgba(212,175,55,.18);color:var(--gold);border-color:var(--gold)}
+.pk-count{color:var(--gold-soft);font-size:13px;margin-left:auto}
+.pk-list{display:flex;flex-direction:column;gap:12px}
+.pk-card{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:14px;background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:18px;padding:12px}
+.pk-media{width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(212,175,55,.2);position:relative}
+.pk-media video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.pk-none{display:flex;align-items:center;justify-content:center;background:#16161A;border:1px dashed rgba(212,175,55,.3);
+  color:var(--muted);font-size:13px;letter-spacing:.06em}
+.pk-info{min-width:0;display:flex;flex-direction:column;gap:8px}
+.pk-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pk-code{margin:0;font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.1}
+.pk-morph{margin:0;font-size:clamp(16px,3.8vw,20px);font-weight:600;color:#fff;overflow-wrap:anywhere}
+.pk-rec{margin:0;font-size:clamp(14px,3.4vw,17px);color:var(--gold);font-weight:500;overflow-wrap:anywhere}
+.pk-rows{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:2px 0 0;font-size:14px}
+.pk-rows dt{color:var(--gold-soft);font-weight:600;white-space:nowrap}
+.pk-rows dd{margin:0;color:#fff}
+.pk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.pk-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;
+  font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;border:1px solid var(--gold2)}
+.pk-copy{background:linear-gradient(180deg,#E2C25A,var(--gold2));color:#1A1406;border-color:transparent}
+.pk-copy.done{background:rgba(34,120,82,.35);color:#8FE3B8;border-color:rgba(111,211,163,.6)}
+.pk-open{background:transparent;color:var(--gold)}
+.pk-url{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere;margin:0}
+.pk-empty{color:var(--muted);text-align:center;padding:30px 0}
+.pk-foot{color:var(--muted);font-size:12px;text-align:center;margin-top:26px;letter-spacing:.12em}
+@media (max-width:420px){
+  .pk-card{grid-template-columns:minmax(104px,34%) 1fr;gap:10px;padding:10px}
+  .pk-btn{flex:1 1 100%;font-size:14px}
+  .pk-count{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<main class="pk">
+  <header class="pk-head">
+    <img src="../assets/logo.png" alt="LongGecko">
+    <h1>内部选守宫总览<span>自用目录 · 不发给客户</span></h1>
+  </header>
+
+  <div class="pk-bar" id="bar">
+    <input class="pk-search" id="q" type="search" inputmode="search" autocomplete="off" placeholder="搜索：编号、显性基因、隐性基因、性别">
+    <div class="pk-filters">
+      <div class="pk-group" id="f-status" role="group" aria-label="状态">
+        <button type="button" class="pk-pill" data-v="all" aria-pressed="true">全部</button>
+        <button type="button" class="pk-pill" data-v="available" aria-pressed="false">可售</button>
+        <button type="button" class="pk-pill" data-v="sold" aria-pressed="false">已售</button>
+      </div>
+      <div class="pk-group" id="f-video" role="group" aria-label="影片">
+        <button type="button" class="pk-pill" data-v="all" aria-pressed="true">全部</button>
+        <button type="button" class="pk-pill" data-v="yes" aria-pressed="false">有影片</button>
+        <button type="button" class="pk-pill" data-v="no" aria-pressed="false">待补影片</button>
+      </div>
+      <div class="pk-group" id="f-sort" role="group" aria-label="排序">
+        <button type="button" class="pk-pill" data-v="video" aria-pressed="true">有影片优先</button>
+        <button type="button" class="pk-pill" data-v="code" aria-pressed="false">按编号</button>
+      </div>
+      <div class="pk-count" id="count" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="pk-list" id="list"></section>
+  <p class="pk-foot">LONGGECKO · INTERNAL</p>
+</main>
+
+<script src="../data/geckos.js"></script>
+<script>
+(function () {
+  var BASE = "https://jianglong1997-source.github.io/longgecko-showcase/g/";
+  var data = window.LG_GECKOS || {};
+  var all = Object.keys(data).map(function (id) {
+    var g = data[id] || {};
+    return {
+      id: id,
+      code: g.code || ("LÓ-" + id),
+      morph: g.morph || "—",
+      recessive: g.recessive || "—",
+      sex: g.sex || "—",
+      dob: g.dob || "—",
+      sold: String(g.status || "").trim().toLowerCase() === "sold",
+      video: g.video ? String(g.video).replace(/^(\.\.\/)+/, "../") : "",
+      poster: g.poster ? String(g.poster).replace(/^(\.\.\/)+/, "../") : "",
+      url: BASE + id + "/"
+    };
+  });
+
+  var state = { q: "", status: "all", video: "all", sort: "video" };
+  var list = document.getElementById("list");
+  var count = document.getElementById("count");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function matches(g) {
+    if (state.status === "available" && g.sold) return false;
+    if (state.status === "sold" && !g.sold) return false;
+    if (state.video === "yes" && !g.video) return false;
+    if (state.video === "no" && g.video) return false;
+    var q = state.q.trim().toLowerCase().replace(/^l[óo]-/, "");
+    if (!q) return true;
+    var hay = [g.id, g.code, g.morph, g.recessive, g.sex, g.dob, g.sold ? "已售 sold" : "可售 available"].join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (t) { return hay.indexOf(t) !== -1; });
+  }
+
+  function card(g) {
+    var media = g.video
+      ? '<video controls muted playsinline webkit-playsinline preload="metadata" src="' + esc(g.video) + '"' +
+        (g.poster ? ' poster="' + esc(g.poster) + '"' : "") + '></video>'
+      : '<div class="pk-none" role="img" aria-label="待补影片" style="position:absolute;inset:0">待补影片</div>';
+    return '<article class="pk-card" data-id="' + esc(g.id) + '">' +
+      '<div class="pk-media">' + media + '</div>' +
+      '<div class="pk-info">' +
+        '<div class="pk-top"><h2 class="pk-code">' + esc(g.code) + '</h2>' +
+          '<span class="pill ' + (g.sold ? "sold" : "available") + '">' + (g.sold ? "已售 Sold Out" : "可售 Available") + '</span></div>' +
+        '<p class="pk-morph">' + esc(g.morph) + '</p>' +
+        '<p class="pk-rec">' + esc(g.recessive) + '</p>' +
+        '<dl class="pk-rows"><dt>性别</dt><dd>' + esc(g.sex) + '</dd><dt>出生日期</dt><dd>' + esc(g.dob) + '</dd>' +
+          '<dt>影片</dt><dd>' + (g.video ? "有影片" : "待补影片") + '</dd></dl>' +
+        '<div class="pk-actions">' +
+          '<button type="button" class="pk-btn pk-copy" data-url="' + esc(g.url) + '">复制客户链接</button>' +
+          '<a class="pk-btn pk-open" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer">打开单只展示页</a>' +
+        '</div>' +
+        '<p class="pk-url">' + esc(g.url) + '</p>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    var shown = all.filter(matches);
+    shown.sort(function (a, b) {
+      if (state.sort === "video") {
+        var d = (a.video ? 0 : 1) - (b.video ? 0 : 1);
+        if (d) return d;
+      }
+      return a.id.localeCompare(b.id, "en", { numeric: true });
+    });
+    list.innerHTML = shown.length ? shown.map(card).join("") : '<p class="pk-empty">没有符合条件的守宫</p>';
+    var withVideo = all.filter(function (g) { return !!g.video; }).length;
+    count.textContent = "显示 " + shown.length + " / " + all.length + " 只 · 有影片 " + withVideo + " 只";
+  }
+
+  function bindGroup(id, key) {
+    var group = document.getElementById(id);
+    group.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-v]");
+      if (!b) return;
+      state[key] = b.getAttribute("data-v");
+      Array.prototype.forEach.call(group.querySelectorAll("button[data-v]"), function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      render();
+    });
+  }
+  bindGroup("f-status", "status");
+  bindGroup("f-video", "video");
+  bindGroup("f-sort", "sort");
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+
+  function flash(btn, ok) {
+    var original = "复制客户链接";
+    btn.textContent = ok ? "已复制 ✓" : "复制失败，请长按下方链接";
+    btn.classList.toggle("done", ok);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.textContent = original; btn.classList.remove("done"); }, 1800);
+  }
+
+  list.addEventListener("click", function (e) {
+    var btn = e.target.closest(".pk-copy");
+    if (!btn) return;
+    var url = btn.getAttribute("data-url");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { flash(btn, true); }, function () { flash(btn, fallbackCopy(url)); });
+    } else {
+      flash(btn, fallbackCopy(url));
+    }
+  });
+
+  // Pause other videos when one starts playing, so scrolling stays smooth.
+  list.addEventListener("play", function (e) {
+    Array.prototype.forEach.call(list.querySelectorAll("video"), function (v) { if (v !== e.target) v.pause(); });
+  }, true);
+
+  render();
+})();
+</script>
+</body>
+</html>
