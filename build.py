@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://jianglong1997-source.github.io/longgecko-showcase"
-VERSION = "202612211115"
+VERSION = "202612260300"
 WA_PHONE = "60135525212"
 LOGO_OG = BASE + "/assets/logo.png"
 

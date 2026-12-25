@@ -32,7 +32,9 @@ window.LG_GECKOS = {
     recessive: "Het Ghost · 66% Het Oreo",
     sex: "Male · 公",
     dob: "14 Jan 2025",
-    status: "available"
+    status: "available",
+    video: "../../videos/E004.mp4",
+    poster: "../../videos/E004-poster.jpg"
   },
   "E005": {
     code: "LÓ-E005",
@@ -72,7 +74,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 50% Het Amel Zulu",
     sex: "Female · 母",
     dob: "31 Jan 2025",
-    status: "available"
+    status: "available",
+    video: "../../videos/E010.mp4",
+    poster: "../../videos/E010-poster.jpg"
   },
   "E011": {
     code: "LÓ-E011",
@@ -236,7 +240,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 50% Het Ghost Patty",
     sex: "Male · 公",
     dob: "24 Mar 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E030.mp4",
+    poster: "../../videos/E030-poster.jpg"
   },
   "E031": {
     code: "LÓ-E031",
@@ -284,7 +290,9 @@ window.LG_GECKOS = {
     recessive: "—",
     sex: "Female · 母",
     dob: "14 Apr 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E036.mp4",
+    poster: "../../videos/E036-poster.jpg"
   },
   "E037": {
     code: "LÓ-E037",
@@ -378,7 +386,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "8 Jul 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E047.mp4",
+    poster: "../../videos/E047-poster.jpg"
   },
   "E048": {
     code: "LÓ-E048",
@@ -386,7 +396,9 @@ window.LG_GECKOS = {
     recessive: "Het Amel · 50% Het Oreo",
     sex: "Male · 公",
     dob: "16 Jul 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E048.mp4",
+    poster: "../../videos/E048-poster.jpg"
   },
   "E049": {
     code: "LÓ-E049",
@@ -440,7 +452,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Oreo",
     sex: "Female · 母",
     dob: "10 Aug 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E054.mp4",
+    poster: "../../videos/E054-poster.jpg"
   },
   "E055": {
     code: "LÓ-E055",
@@ -560,7 +574,9 @@ window.LG_GECKOS = {
     recessive: "Het Amel · 50% Het Oreo",
     sex: "Female · 母",
     dob: "23 Aug 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E068.mp4",
+    poster: "../../videos/E068-poster.jpg"
   },
   "E069": {
     code: "LÓ-E069",
@@ -568,7 +584,9 @@ window.LG_GECKOS = {
     recessive: "Het Patty Amel · 50% Het Oreo",
     sex: "Female · 母",
     dob: "23 Aug 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E069.mp4",
+    poster: "../../videos/E069-poster.jpg"
   },
   "E070": {
     code: "LÓ-E070",
@@ -576,7 +594,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Oreo",
     sex: "Male · 公",
     dob: "27 Aug 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E070.mp4",
+    poster: "../../videos/E070-poster.jpg"
   },
   "E071": {
     code: "LÓ-E071",
@@ -584,7 +604,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Oreo",
     sex: "Male · 公",
     dob: "—",
-    status: "available"
+    status: "available",
+    video: "../../videos/E071.mp4",
+    poster: "../../videos/E071-poster.jpg"
   },
   "E072": {
     code: "LÓ-E072",
@@ -620,7 +642,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Zero Patty",
     sex: "Male · 公",
     dob: "30 Aug 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E075.mp4",
+    poster: "../../videos/E075-poster.jpg"
   },
   "E076": {
     code: "LÓ-E076",
@@ -628,7 +652,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Patty",
     sex: "Female · 母",
     dob: "15 Dec 2025",
-    status: "available"
+    status: "available",
+    video: "../../videos/E076.mp4",
+    poster: "../../videos/E076-poster.jpg"
   },
   "E077": {
     code: "LÓ-E077",
@@ -676,7 +702,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Zero Patty",
     sex: "Male · 公",
     dob: "13 Sep 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E082.mp4",
+    poster: "../../videos/E082-poster.jpg"
   },
   "E083": {
     code: "LÓ-E083",
@@ -692,7 +720,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Zero Patty",
     sex: "Male · 公",
     dob: "27 Sep 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E084.mp4",
+    poster: "../../videos/E084-poster.jpg"
   },
   "E085": {
     code: "LÓ-E085",
@@ -716,7 +746,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 50% Het Amel Zulu",
     sex: "Male · 公",
     dob: "15 Oct 2026",
-    status: "available"
+    status: "available",
+    video: "../../videos/E087.mp4",
+    poster: "../../videos/E087-poster.jpg"
   },
   "E088": {
     code: "LÓ-E088",
