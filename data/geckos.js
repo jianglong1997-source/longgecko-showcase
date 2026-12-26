@@ -354,7 +354,7 @@ window.LG_GECKOS = {
   },
   "E044": {
     code: "LÓ-E044",
-    morph: "Patty",
+    morph: "Whiteout Patty",
     recessive: "Het Amel · 50% Het Oreo",
     sex: "Male · 公",
     dob: "6 Jul 2026",
