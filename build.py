@@ -61,6 +61,13 @@ def meta_block(g, gid):
     ]
     return "\n".join(lines)
 
+def bust(url):
+    # Cache-bust media URLs so phones fetch the replaced file instead of a cached copy.
+    url = str(url)
+    if re.search(r"[?&]v=", url):
+        return url
+    return url + ("&" if "?" in url else "?") + "v=" + VERSION
+
 PLACEHOLDER = """<div class="video-placeholder" role="img" aria-label="实拍影片即将补上 · Video Coming Soon">
         <span class="ph-frame" aria-hidden="true"></span>
         <img class="ph-logo" src="../../assets/logo.png" alt="LongGecko">
@@ -71,9 +78,9 @@ PLACEHOLDER = """<div class="video-placeholder" role="img" aria-label="实拍影
 
 def media_block(g):
     if g.get("video"):
-        poster = f' poster="{esc(g["poster"])}"' if g.get("poster") else ""
+        poster = f' poster="{esc(bust(g["poster"]))}"' if g.get("poster") else ""
         return (f'<video id="video" controls playsinline webkit-playsinline preload="metadata"{poster}>\n'
-                f'        <source src="{esc(g["video"])}" type="video/mp4">\n'
+                f'        <source src="{esc(bust(g["video"]))}" type="video/mp4">\n'
                 f'      </video>')
     return PLACEHOLDER
 

@@ -96,6 +96,20 @@
 <script>
 (function () {
   var BASE = "https://jianglong1997-source.github.io/longgecko-showcase/g/";
+  // Cache-bust video/poster URLs so phones load replaced (e.g. HD) files instead of cached copies.
+  var MEDIA_V = (function () {
+    var scripts = document.getElementsByTagName("script");
+    for (var i = 0; i < scripts.length; i++) {
+      var m = /[?&]v=([^&#]+)/.exec(scripts[i].getAttribute("src") || "");
+      if (m) return m[1];
+    }
+    return "202612261220";
+  })();
+  function bust(u) {
+    u = String(u || "");
+    if (!u || !MEDIA_V || /[?&]v=/.test(u)) return u;
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + MEDIA_V;
+  }
   var data = window.LG_GECKOS || {};
   var all = Object.keys(data).map(function (id) {
     var g = data[id] || {};
@@ -107,8 +121,8 @@
       sex: g.sex || "—",
       dob: g.dob || "—",
       sold: String(g.status || "").trim().toLowerCase() === "sold",
-      video: g.video ? String(g.video).replace(/^(\.\.\/)+/, "../") : "",
-      poster: g.poster ? String(g.poster).replace(/^(\.\.\/)+/, "../") : "",
+      video: g.video ? bust(String(g.video).replace(/^(\.\.\/)+/, "../")) : "",
+      poster: g.poster ? bust(String(g.poster).replace(/^(\.\.\/)+/, "../")) : "",
       url: BASE + id + "/"
     };
   });

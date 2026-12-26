@@ -16,6 +16,21 @@
   set("r-sex", g.sex);
   set("r-dob", g.dob);
 
+  // Cache-bust video/poster URLs with the ?v= of this script so replaced media is re-fetched.
+  var MEDIA_V = (function () {
+    var scripts = document.getElementsByTagName("script");
+    for (var i = 0; i < scripts.length; i++) {
+      var m = /[?&]v=([^&#]+)/.exec(scripts[i].getAttribute("src") || "");
+      if (m) return m[1];
+    }
+    return "";
+  })();
+  function bust(u) {
+    u = String(u || "");
+    if (!u || !MEDIA_V || /[?&]v=/.test(u)) return u;
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + MEDIA_V;
+  }
+
   // No video yet -> the page shows the "Video Coming Soon" placeholder.
   // If a video is later added to the data, swap the placeholder for the real player.
   var wrap = document.querySelector(".video-wrap");
@@ -27,18 +42,18 @@
     nv.setAttribute("playsinline", "");
     nv.setAttribute("webkit-playsinline", "");
     nv.preload = "metadata";
-    if (g.poster) nv.setAttribute("poster", g.poster);
+    if (g.poster) nv.setAttribute("poster", bust(g.poster));
     var ns = document.createElement("source");
-    ns.src = g.video;
+    ns.src = bust(g.video);
     ns.type = "video/mp4";
     nv.appendChild(ns);
     wrap.replaceChild(nv, ph);
   }
   var video = document.getElementById("video");
   if (video) {
-    if (g.poster) video.setAttribute("poster", g.poster);
+    if (g.poster) video.setAttribute("poster", bust(g.poster));
     var src = video.querySelector("source");
-    if (src && g.video) { src.src = g.video; video.load(); }
+    if (src && g.video) { src.src = bust(g.video); video.load(); }
   }
 
   // Case-insensitive: "Sold", "SOLD", " sold " all count as sold.
