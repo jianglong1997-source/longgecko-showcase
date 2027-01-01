@@ -196,7 +196,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Ghost Caramel",
     sex: "Male · 公",
     dob: "19 Mar 2026",
-    status: "available"
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/E025.mp4",
+    poster: "../../picker-lg/videos/E025-poster.jpg"
   },
   "E026": {
     code: "LÓ-E026",
