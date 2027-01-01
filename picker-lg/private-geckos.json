@@ -11,5 +11,18 @@
     "private_not_for_sale": true,
     "video": "../../picker-lg/videos/D009.mp4",
     "poster": "../../picker-lg/videos/D009-poster.jpg"
+  },
+  {
+    "id": "DE001",
+    "tab": "D 2025",
+    "code": "LÓ-DE001",
+    "morph": "Amel Patty",
+    "recessive": "",
+    "sex": "",
+    "dob": "",
+    "status": "not_for_sale",
+    "private_not_for_sale": true,
+    "video": "../../picker-lg/videos/DE001.mp4",
+    "poster": "../../picker-lg/videos/DE001-poster.jpg"
   }
 ]

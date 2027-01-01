@@ -481,7 +481,8 @@ def main():
             for g in private_keepers:
                 gid = g.get("id", "")
                 groups = {"A": "ABC 2024", "B": "ABC 2024", "C": "ABC 2024", "D": "D 2025"}
-                if (not re.fullmatch(r"[ABCD][0-9]+", gid) or g.get("tab") != groups[gid[0]]
+                if ((not re.fullmatch(r"[ABCD][0-9]+", gid) or g.get("tab") != groups[gid[0]])
+                        and not (gid == "DE001" and g.get("tab") == "D 2025")
                         or g.get("code") != "LÓ-" + gid or gid in known_ids
                         or g.get("status") != "not_for_sale" or g.get("private_not_for_sale") is not True
                         or set(g) - PUBLIC_FIELDS):

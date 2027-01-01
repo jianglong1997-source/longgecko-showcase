@@ -909,5 +909,15 @@ window.LG_GECKOS = {
     status: "not_for_sale",
     video: "../../picker-lg/videos/D009.mp4",
     poster: "../../picker-lg/videos/D009-poster.jpg"
+  },
+  "DE001": {
+    code: "LÓ-DE001",
+    morph: "Amel Patty",
+    recessive: "",
+    sex: "",
+    dob: "",
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/DE001.mp4",
+    poster: "../../picker-lg/videos/DE001-poster.jpg"
   }
 };
