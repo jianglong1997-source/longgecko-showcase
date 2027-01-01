@@ -899,7 +899,10 @@
     "recessive": "—",
     "sex": "Male · 公",
     "dob": "28 Sep 2026",
-    "status": "available"
+    "status": "reserved",
+    "private_reserved": true,
+    "video": "../../videos/E085.mp4",
+    "poster": "../../videos/E085-poster.jpg"
   },
   {
     "id": "E086",

@@ -734,7 +734,9 @@ window.LG_GECKOS = {
     recessive: "—",
     sex: "Male · 公",
     dob: "28 Sep 2026",
-    status: "available"
+    status: "reserved",
+    video: "../../picker-lg/videos/E085.mp4",
+    poster: "../../picker-lg/videos/E085-poster.jpg"
   },
   "E086": {
     code: "LÓ-E086",
