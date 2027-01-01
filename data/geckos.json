@@ -325,7 +325,10 @@
     "recessive": "50% Het Ghost Caramel",
     "sex": "Male · 公",
     "dob": "1 Apr 2026",
-    "status": "available"
+    "status": "not_for_sale",
+    "private_not_for_sale": true,
+    "video": "../../videos/E033.mp4",
+    "poster": "../../videos/E033-poster.jpg"
   },
   {
     "id": "E034",
