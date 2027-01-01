@@ -338,7 +338,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "11 Jun 2026",
-    status: "available"
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/E041.mp4",
+    poster: "../../picker-lg/videos/E041-poster.jpg"
   },
   "E042": {
     code: "LÓ-E042",
