@@ -24,5 +24,18 @@
     "private_not_for_sale": true,
     "video": "../../picker-lg/videos/DE001.mp4",
     "poster": "../../picker-lg/videos/DE001-poster.jpg"
+  },
+  {
+    "id": "C015",
+    "tab": "ABC 2024",
+    "code": "LÓ-C015",
+    "morph": "Stripe Amel Patty",
+    "recessive": "",
+    "sex": "",
+    "dob": "",
+    "status": "not_for_sale",
+    "private_not_for_sale": true,
+    "video": "../../picker-lg/videos/C015.mp4",
+    "poster": "../../picker-lg/videos/C015-poster.jpg"
   }
 ]

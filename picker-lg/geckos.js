@@ -919,5 +919,15 @@ window.LG_GECKOS = {
     status: "not_for_sale",
     video: "../../picker-lg/videos/DE001.mp4",
     poster: "../../picker-lg/videos/DE001-poster.jpg"
+  },
+  "C015": {
+    code: "LÓ-C015",
+    morph: "Stripe Amel Patty",
+    recessive: "",
+    sex: "",
+    dob: "",
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/C015.mp4",
+    poster: "../../picker-lg/videos/C015-poster.jpg"
   }
 };
