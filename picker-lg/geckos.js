@@ -931,5 +931,15 @@ window.LG_GECKOS = {
     status: "not_for_sale",
     video: "../../picker-lg/videos/C015.mp4",
     poster: "../../picker-lg/videos/C015-poster.jpg"
+  },
+  "DE002": {
+    code: "LÓ-DE002",
+    morph: "Stripe Whiteout Oreo Patty",
+    recessive: "Het Ghost",
+    sex: "Female · 母",
+    dob: "19 Mar 2026",
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/DE002.mp4",
+    poster: "../../picker-lg/videos/DE002-poster.jpg"
   }
 };
