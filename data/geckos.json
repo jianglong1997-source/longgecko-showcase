@@ -523,7 +523,10 @@
     "recessive": "Het Oreo Ghost · 60% Het Patty Zulu",
     "sex": "Male · 公",
     "dob": "20 Jul 2026",
-    "status": "available"
+    "status": "not_for_sale",
+    "private_not_for_sale": true,
+    "video": "../../videos/E050.mp4",
+    "poster": "../../videos/E050-poster.jpg"
   },
   {
     "id": "E051",

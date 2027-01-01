@@ -426,7 +426,9 @@ window.LG_GECKOS = {
     recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
     sex: "Male · 公",
     dob: "20 Jul 2026",
-    status: "available"
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/E050.mp4",
+    poster: "../../picker-lg/videos/E050-poster.jpg"
   },
   "E051": {
     code: "LÓ-E051",
