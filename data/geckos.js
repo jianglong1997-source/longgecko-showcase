@@ -172,6 +172,16 @@ window.LG_GECKOS = {
     video: "../../videos/E049.mp4",
     poster: "../../videos/E049-poster.jpg"
   },
+  "E050": {
+    code: "LÓ-E050",
+    morph: "Whiteout Stripe",
+    recessive: "Het Oreo Ghost · 60% Het Patty Zulu",
+    sex: "Male · 公",
+    dob: "20 Jul 2026",
+    status: "reserved",
+    video: "../../videos/E050.mp4",
+    poster: "../../videos/E050-poster.jpg"
+  },
   "E051": {
     code: "LÓ-E051",
     morph: "Classic（原色）",
