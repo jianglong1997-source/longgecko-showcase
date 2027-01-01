@@ -358,7 +358,9 @@ window.LG_GECKOS = {
     recessive: "Het Amel · 50% Het Oreo",
     sex: "Male · 公",
     dob: "6 Jul 2026",
-    status: "reserved"
+    status: "reserved",
+    video: "../../videos/E044.mp4",
+    poster: "../../videos/E044-poster.jpg"
   },
   "E045": {
     code: "LÓ-E045",
