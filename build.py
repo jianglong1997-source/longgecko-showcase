@@ -2,7 +2,7 @@
 """LongGecko showcase generator (single source of truth: data/geckos.json).
 
 Usage:  python3 build.py
-Generates data/geckos.js, g/<ID>/index.html and g/<id>/index.html (lowercase redirect)
+Generates the public index.html, data/geckos.js, robots.txt, the internal picker-lg/ and g/<ID>/index.html and g/<id>/index.html (lowercase redirect)
 for every gecko in data/geckos.json. Never writes prices or customer info.
 """  
 import html, json, os, re, sys
@@ -99,7 +99,7 @@ def page(g):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#121214">
 <title>{esc(g["code"])} · LongGecko</title>
 {meta_block(g, gid)}
@@ -154,7 +154,7 @@ def redirect(g):
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>{esc(g["code"])} · LongGecko</title>
 {meta_block(g, gid)}
 <meta http-equiv="refresh" content="0; url=../{gid}/">
@@ -187,9 +187,69 @@ def geckos_js(data):
     out.append("};\n")
     return "\n".join(out)
 
+PUBLIC_FIELDS = {"id", "tab", "code", "morph", "recessive", "sex", "dob", "status", "video", "poster"}
+
+def validate_public_data(data):
+    for g in data:
+        gid = g.get("id", "")
+        if not re.fullmatch(r"E[0-9]+", gid) or g.get("tab") != "E 2026" or g.get("code") != "LÓ-" + gid:
+            sys.exit(f"Only E 2026 geckos may be published: {gid!r}")
+        extra = set(g) - PUBLIC_FIELDS
+        if extra:
+            sys.exit(f"Non-public fields for {gid}: {', '.join(sorted(extra))}")
+    published = {g["id"] for g in data}
+    folder = os.path.join(ROOT, "g")
+    if os.path.isdir(folder):
+        for name in os.listdir(folder):
+            if name.upper() not in published:
+                sys.exit(f"Unpublished or non-E page exists: g/{name}")
+
+def build_overviews():
+    robots_tag = r"""<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>"""
+    for rel, private in ((os.path.join("picker-lg", "index.html"), True), ("index.html", False)):
+        path = os.path.join(ROOT, rel)
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        desired = '<meta name="robots" content="' + ("noindex, nofollow" if private else "index, follow") + '">'
+        text, n = re.subn(robots_tag, lambda m: desired, text, flags=re.I)
+        if not n:
+            text = text.replace("<head>", "<head>" + chr(10) + desired, 1)
+        text = re.sub(r"data/geckos\.js\?v=[0-9A-Za-z]+", "data/geckos.js?v=" + VERSION, text)
+        if private:
+            if "内部选守宫总览" not in text or "自用目录 · 不发给客户" not in text:
+                sys.exit("Internal picker labels are missing.")
+        else:
+            if re.search(r"picker-lg|内部|內部|自用|INTERNAL|Private Showcase", text, re.I):
+                sys.exit("Public homepage contains internal content or a link to the internal picker.")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    # Check every generated public page before finishing.
+    public = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "404.html"),
+              os.path.join(ROOT, "data", "geckos.js"), os.path.join(ROOT, "data", "geckos.json"),
+              os.path.join(ROOT, "data", "config.js")]
+    for folder in (os.path.join(ROOT, "assets"),):
+        public += [os.path.join(folder, n) for n in os.listdir(folder) if n.endswith((".js", ".css", ".html"))]
+    for name in os.listdir(os.path.join(ROOT, "g")):
+        page_path = os.path.join(ROOT, "g", name, "index.html")
+        if os.path.exists(page_path):
+            public.append(page_path)
+    for path in public:
+        with open(path, encoding="utf-8") as f:
+            if "picker-lg" in f.read().lower():
+                sys.exit(f"Public file links to internal picker: {path}")
+
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *" + chr(10) +
+                "Disallow: /longgecko-showcase/picker-lg/" + chr(10) +
+                "Disallow: /picker-lg/" + chr(10) +
+                "Allow: /" + chr(10))
+
+
 def main():
     with open(os.path.join(ROOT, "data", "geckos.json"), encoding="utf-8") as f:
         data = json.load(f)
+    validate_public_data(data)
     seen = set()
     for g in data:
         gid = g["id"]
@@ -208,6 +268,7 @@ def main():
             os.makedirs(d, exist_ok=True)
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
                 f.write(content)
+    build_overviews()
     n_sold = sum(is_sold(g) for g in data)
     print(f"Built {len(data)} geckos ({len(data)-n_sold} available, {n_sold} sold), {2*len(data)} pages.")
 

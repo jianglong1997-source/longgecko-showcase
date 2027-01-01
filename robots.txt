@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Disallow: /longgecko-showcase/picker-lg/
+Disallow: /picker-lg/
+Allow: /
