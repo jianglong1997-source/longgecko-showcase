@@ -17,8 +17,8 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://jianglong1997-source.github.io/longgecko-showcase"
-VERSION = "202612261250"
-ASSET_VERSION = "20270101164246"
+VERSION = "202701012210"
+ASSET_VERSION = "202701012210"
 WA_PHONE = "60135525212"
 LOGO_OG = BASE + "/assets/logo.png"
 
@@ -448,6 +448,14 @@ def main():
             g["status"] = "not_for_sale" if g.get("private_not_for_sale", False) else "reserved"
         elif "status" in g:
             g["status"] = normalize_status(g["status"])
+
+    # Watermark new or replaced media in both public and internal directories.
+    try:
+        sys.dont_write_bytecode = True
+        from watermark.watermark import apply_for_build
+        apply_for_build(ROOT)
+    except RuntimeError as e:
+        sys.exit(str(e))
 
     arrange_media(data)
 
