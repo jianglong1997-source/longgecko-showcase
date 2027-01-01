@@ -18,7 +18,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://jianglong1997-source.github.io/longgecko-showcase"
 VERSION = "202612261250"
-ASSET_VERSION = "20270101164139"
+ASSET_VERSION = "20270101164229"
 WA_PHONE = "60135525212"
 LOGO_OG = BASE + "/assets/logo.png"
 
@@ -472,6 +472,27 @@ def main():
                     if item.get(key):
                         item[key] = "../../picker-lg/videos/" + os.path.basename(media_path(item[key]))
             internal.append(item)
+        # Older groups retained as private breeding keepers; never passed to public generation.
+        private_path = os.path.join(ROOT, "picker-lg", "private-geckos.json")
+        if os.path.isfile(private_path):
+            with open(private_path, encoding="utf-8") as pf:
+                private_keepers = json.load(pf)
+            known_ids = {g["id"] for g in data}
+            for g in private_keepers:
+                gid = g.get("id", "")
+                groups = {"A": "ABC 2024", "B": "ABC 2024", "C": "ABC 2024", "D": "D 2025"}
+                if (not re.fullmatch(r"[ABCD][0-9]+", gid) or g.get("tab") != groups[gid[0]]
+                        or g.get("code") != "LÓ-" + gid or gid in known_ids
+                        or g.get("status") != "not_for_sale" or g.get("private_not_for_sale") is not True
+                        or set(g) - PUBLIC_FIELDS):
+                    sys.exit(f"Invalid private keeper: {gid!r}")
+                known_ids.add(gid)
+                item = dict(g)
+                for key, suffix in (("video", ".mp4"), ("poster", "-poster.jpg")):
+                    expected = "../../picker-lg/videos/" + gid + suffix
+                    if g.get(key) != expected or not os.path.isfile(os.path.join(ROOT, "picker-lg", "videos", gid + suffix)):
+                        sys.exit(f"Invalid private keeper media: {gid!r} {key}")
+                internal.append(item)
         f.write(geckos_js(internal))
 
     folder = os.path.join(ROOT, "g")

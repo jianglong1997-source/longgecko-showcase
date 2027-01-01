@@ -899,5 +899,15 @@ window.LG_GECKOS = {
     status: "reserved",
     video: "../../videos/E108.mp4",
     poster: "../../videos/E108-poster.jpg"
+  },
+  "D009": {
+    code: "LÓ-D009",
+    morph: "Whiteout Zero",
+    recessive: "Het Patty · ph Caramel Oreo",
+    sex: "Female · 母",
+    dob: "23 Oct 2025",
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/D009.mp4",
+    poster: "../../picker-lg/videos/D009-poster.jpg"
   }
 };
