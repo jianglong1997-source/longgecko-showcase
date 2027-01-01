@@ -359,8 +359,8 @@ window.LG_GECKOS = {
     sex: "Male · 公",
     dob: "6 Jul 2026",
     status: "reserved",
-    video: "../../videos/E044.mp4",
-    poster: "../../videos/E044-poster.jpg"
+    video: "../../picker-lg/videos/E044.mp4",
+    poster: "../../picker-lg/videos/E044-poster.jpg"
   },
   "E045": {
     code: "LÓ-E045",
@@ -446,7 +446,9 @@ window.LG_GECKOS = {
     recessive: "Het Amel · 50% Het Oreo",
     sex: "Female · 母",
     dob: "9 Aug 2026",
-    status: "available"
+    status: "reserved",
+    video: "../../picker-lg/videos/E053.mp4",
+    poster: "../../picker-lg/videos/E053-poster.jpg"
   },
   "E054": {
     code: "LÓ-E054",
@@ -881,7 +883,7 @@ window.LG_GECKOS = {
     sex: "Male · 公",
     dob: "15 Sep 2026",
     status: "reserved",
-    video: "../../videos/E108.mp4",
-    poster: "../../videos/E108-poster.jpg"
+    video: "../../picker-lg/videos/E108.mp4",
+    poster: "../../picker-lg/videos/E108-poster.jpg"
   }
 };

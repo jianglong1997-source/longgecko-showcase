@@ -78,7 +78,6 @@
         <button type="button" class="pk-pill" data-v="all" aria-pressed="true">全部</button>
         <button type="button" class="pk-pill" data-v="available" aria-pressed="false">可售</button>
         <button type="button" class="pk-pill" data-v="sold" aria-pressed="false">已售</button>
-        <button type="button" class="pk-pill" data-v="reserved" aria-pressed="false">已预留</button>
       </div>
       <div class="pk-group" id="f-video" role="group" aria-label="影片">
         <button type="button" class="pk-pill" data-v="all" aria-pressed="true">全部</button>
@@ -97,7 +96,7 @@
   <p class="pk-foot"><a href="https://linktr.ee/jianglong1997" target="_blank" rel="noopener" style="color:inherit">LONGGECKO · Linktree</a></p>
 </main>
 
-<script src="data/geckos.js?v=202701011616"></script>
+<script src="data/geckos.js?v=202701011622"></script>
 <script>
 (function () {
   var BASE = "https://jianglong1997-source.github.io/longgecko-showcase/g/";
@@ -118,7 +117,7 @@
   var source = window.LG_GECKOS || {};
   var data = {};
   Object.keys(source).forEach(function (id) {
-    if (/^E[0-9]+$/.test(id) && source[id] && source[id].video) data[id] = source[id];
+    if (/^E[0-9]+$/.test(id) && source[id] && source[id].video && !source[id].private_reserved && ["available", "sold"].indexOf(String(source[id].status || "").trim().toLowerCase()) >= 0) data[id] = source[id];
   });
   var all = Object.keys(data).map(function (id) {
     var g = data[id] || {};

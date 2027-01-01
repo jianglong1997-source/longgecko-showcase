@@ -93,7 +93,7 @@
   <p class="pk-foot">LONGGECKO · INTERNAL</p>
 </main>
 
-<script src="geckos.js?v=202701011616"></script>
+<script src="geckos.js?v=202701011622"></script>
 <script>
 (function () {
   var BASE = "https://jianglong1997-source.github.io/longgecko-showcase/g/";
@@ -123,8 +123,8 @@
       dob: g.dob || "—",
       sold: String(g.status || "").trim().toLowerCase() === "sold",
       reserved: String(g.status || "").trim().toLowerCase() === "reserved",
-      video: g.video ? bust(String(g.video).replace(/^(\.\.\/)+/, "../")) : "",
-      poster: g.poster ? bust(String(g.poster).replace(/^(\.\.\/)+/, "../")) : "",
+      video: g.video ? bust((String(g.video).indexOf("picker-lg/") >= 0 ? "" : "../") + String(g.video).replace(/^(?:\.\.\/)+/, "").replace("picker-lg/", "")) : "",
+      poster: g.poster ? bust((String(g.poster).indexOf("picker-lg/") >= 0 ? "" : "../") + String(g.poster).replace(/^(?:\.\.\/)+/, "").replace("picker-lg/", "")) : "",
       url: BASE + id + "/"
     };
   });
@@ -165,13 +165,13 @@
         '<p class="pk-rec">' + esc(g.recessive) + '</p>' +
         '<dl class="pk-rows"><dt>性别</dt><dd>' + esc(g.sex) + '</dd><dt>出生日期</dt><dd>' + esc(g.dob) + '</dd>' +
           '<dt>影片</dt><dd>' + (g.video ? "有影片" : "待补影片") + '</dd></dl>' +
-        (g.video ? '' +
+        ((g.video && !g.reserved) ? '' +
         '<div class="pk-actions">' +
           '<button type="button" class="pk-btn pk-copy" data-url="' + esc(g.url) + '">复制客户链接</button>' +
           '<a class="pk-btn pk-open" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer">打开单只展示页</a>' +
         '</div>' +
         '<p class="pk-url">' + esc(g.url) + '</p>' +
-'' : '<div class="pk-actions"><p class="pk-url">未公开 · 待补影片</p></div>') +
+'' : '<div class="pk-actions"><p class="pk-url">' + (g.reserved ? '未公开 · 私人预留' : (g.video ? '未公开' : '未公开 · 待补影片')) + '</p></div>') +
       '</div>' +
     '</article>';
   }

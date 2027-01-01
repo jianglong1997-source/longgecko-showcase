@@ -2,20 +2,22 @@
 """LongGecko showcase generator (single source of truth: data/geckos.json).
 
 Usage:  python3 build.py [--sync-status E2026.csv]
-Public homepage and g/ pages include only E 2026 geckos with a video; picker-lg/ keeps all.
+Public homepage and g/ pages include only E 2026 geckos with a video that are available or sold.
+Reserved geckos are private. Set private_reserved: true in geckos.json to keep a gecko reserved
+and private regardless of sheet sync. picker-lg/ keeps all geckos.
 Optional CSV exported from E 2026 updates statuses by the headers 个体编号 and 交易状态.
 geckos.json status may be available, sold, reserved, or the sheet value 已收订金（预留）;
 every build normalizes 已收订金（预留） to reserved.
 Generates the public index.html, data/geckos.js, robots.txt, the internal picker-lg/ and g/<ID>/index.html and g/<id>/index.html (lowercase redirect)
 for every gecko in data/geckos.json. Never writes prices or customer info.
 """  
-import html, json, os, re, sys
+import html, json, os, re, sys; from pathlib import Path
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://jianglong1997-source.github.io/longgecko-showcase"
 VERSION = "202612261250"
-ASSET_VERSION = "202701011616"
+ASSET_VERSION = "202701011622"
 WA_PHONE = "60135525212"
 LOGO_OG = BASE + "/assets/logo.png"
 
@@ -41,14 +43,80 @@ def normalize_status(value):
         return "available"
     return v
 
+def locked(g):
+    return bool(g.get("private_reserved", False))
+
 def is_sold(g):
+    if locked(g):
+        return False
     return normalize_status(g.get("status", "")) == "sold"
 
 def is_reserved(g):
+    if locked(g):
+        return True
     return normalize_status(g.get("status", "")) == "reserved"
 
 def has_video(g):
     return bool(str(g.get("video") or "").strip())
+
+def is_public(g):
+    return (has_video(g) and not locked(g) and not is_reserved(g)
+            and normalize_status(g.get("status", "")) in ("available", "sold"))
+
+def media_path(value):
+    rel = str(value)
+    while rel.startswith("../"):
+        rel = rel[3:]
+    if not rel or os.path.isabs(rel) or ".." in Path(rel).parts:
+        sys.exit(f"Bad media path: {value!r}")
+    return rel
+
+def arrange_media(data):
+    # Keep media for non-public reserved geckos out of the public videos/ directory.
+    import shutil
+    for g in data:
+        public = is_public(g)
+        target_dir = "videos" if public else os.path.join("picker-lg", "videos")
+        for key, suffix in (("video", ".mp4"), ("poster", "-poster.jpg")):
+            value = g.get(key)
+            candidates = []
+            if value:
+                candidates.append(media_path(value))
+            for extra in (os.path.join("videos", g["id"] + suffix),
+                          os.path.join("picker-lg", "videos", g["id"] + suffix)):
+                if extra not in candidates and os.path.isfile(os.path.join(ROOT, extra)):
+                    candidates.append(extra)
+            existing = [c for c in candidates if os.path.isfile(os.path.join(ROOT, c))]
+            if not existing:
+                continue
+            if not value and not (os.path.isfile(os.path.join(ROOT, "videos", g["id"] + ".mp4"))
+                                  or os.path.isfile(os.path.join(ROOT, "picker-lg", "videos", g["id"] + ".mp4"))):
+                continue
+            source = existing[0]
+            if public and not value:
+                # Newly uploaded media without a data entry is attached by main().
+                continue
+            if not public and not value:
+                continue
+            filename = os.path.basename(media_path(value))
+            target = os.path.join(target_dir, filename)
+            os.makedirs(os.path.join(ROOT, target_dir), exist_ok=True)
+            dst = os.path.join(ROOT, target)
+            if not os.path.exists(dst):
+                shutil.move(os.path.join(ROOT, source), dst)
+            else:
+                import filecmp
+                if not filecmp.cmp(os.path.join(ROOT, source), dst, shallow=False):
+                    sys.exit(f"Conflicting media files for {g['id']}: {source} and {target}")
+            import filecmp
+            for c in existing:
+                cp = os.path.join(ROOT, c)
+                if os.path.abspath(cp) != os.path.abspath(dst) and os.path.exists(cp):
+                    if filecmp.cmp(cp, dst, shallow=False):
+                        os.remove(cp)
+                    else:
+                        sys.exit(f"Conflicting media files for {g['id']}: {c} and {target}")
+            g[key] = "../../videos/" + filename
 
 def sync_sheet_status(data, csv_path):
     # Use a CSV exported from E 2026. Columns are found by their header names.
@@ -69,6 +137,9 @@ def sync_sheet_status(data, csv_path):
             sheet[gid] = (row.get("交易状态") or "").strip()
     for g in data:
         gid = g["id"]
+        if locked(g):
+            g["status"] = "reserved"
+            continue
         if gid not in sheet:
             continue
         original = sheet[gid]
@@ -244,13 +315,15 @@ def geckos_js(data):
     out.append("};\n")
     return "\n".join(out)
 
-PUBLIC_FIELDS = {"id", "tab", "code", "morph", "recessive", "sex", "dob", "status", "video", "poster"}
+PUBLIC_FIELDS = {"id", "tab", "code", "morph", "recessive", "sex", "dob", "status", "video", "poster", "private_reserved"}
 
 def validate_public_data(data):
     for g in data:
         gid = g.get("id", "")
         if not re.fullmatch(r"E[0-9]+", gid) or g.get("tab") != "E 2026" or g.get("code") != "LÓ-" + gid:
             sys.exit(f"Only E 2026 geckos may be published: {gid!r}")
+        if "private_reserved" in g and not isinstance(g["private_reserved"], bool):
+            sys.exit(f"private_reserved must be true or false for {gid}")
         extra = set(g) - PUBLIC_FIELDS
         if extra:
             sys.exit(f"Non-public fields for {gid}: {', '.join(sorted(extra))}")
@@ -332,31 +405,58 @@ def main():
             sys.exit(f"Duplicate slug: {gid}")
         seen.add(gid.lower())
 
-        # A newly added, web-ready video and poster in videos/ can publish an existing gecko.
+        # A newly added, web-ready video and poster can be attached automatically.
         if not has_video(g):
-            video = os.path.join(ROOT, "videos", gid + ".mp4")
-            poster = os.path.join(ROOT, "videos", gid + "-poster.jpg")
-            if os.path.isfile(video) and os.path.isfile(poster):
-                g["video"] = "../../videos/" + gid + ".mp4"
-                g["poster"] = "../../videos/" + gid + "-poster.jpg"
+            for directory in ("videos", "picker-lg/videos"):
+                video = os.path.join(ROOT, directory, gid + ".mp4")
+                poster = os.path.join(ROOT, directory, gid + "-poster.jpg")
+                if os.path.isfile(video) and os.path.isfile(poster):
+                    g["video"] = "../../" + directory + "/" + gid + ".mp4"
+                    g["poster"] = "../../" + directory + "/" + gid + "-poster.jpg"
+                    break
 
-        if has_video(g) and not os.path.exists(os.path.join(ROOT, g["video"].replace("../../", ""))):
+        # Future syncs may still write the public location for a private gecko.
+        for key in ("video", "poster"):
+            if g.get(key):
+                rel = media_path(g[key])
+                if not os.path.exists(os.path.join(ROOT, rel)):
+                    name = os.path.basename(rel)
+                    for directory in ("videos", "picker-lg/videos"):
+                        alt = directory + "/" + name
+                        if os.path.exists(os.path.join(ROOT, alt)):
+                            g[key] = "../../" + alt
+                            break
+        if has_video(g) and not os.path.exists(os.path.join(ROOT, media_path(g["video"]))):
             sys.exit(f"Missing video file for {gid}: {g['video']}")
-        if "status" in g:
+        if locked(g):
+            g["status"] = "reserved"
+        elif "status" in g:
             g["status"] = normalize_status(g["status"])
+
+    arrange_media(data)
+
+    # Public checks use canonical paths stored in geckos.json.
 
     if data != json.loads(raw):
         with open(data_path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
             f.write(chr(10))
 
-    public_data = [g for g in data if has_video(g)]
+    public_data = [g for g in data if is_public(g)]
     public_slugs = {slug for g in public_data for slug in (g["id"], g["id"].lower())}
 
     with open(os.path.join(ROOT, "data", "geckos.js"), "w", encoding="utf-8") as f:
         f.write(geckos_js(public_data))
     with open(os.path.join(ROOT, "picker-lg", "geckos.js"), "w", encoding="utf-8") as f:
-        f.write(geckos_js(data))
+        internal = []
+        for g in data:
+            item = dict(g)
+            if not is_public(g):
+                for key in ("video", "poster"):
+                    if item.get(key):
+                        item[key] = "../../picker-lg/videos/" + os.path.basename(media_path(item[key]))
+            internal.append(item)
+        f.write(geckos_js(internal))
 
     folder = os.path.join(ROOT, "g")
     if os.path.isdir(folder):
