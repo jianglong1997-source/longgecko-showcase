@@ -760,7 +760,9 @@ window.LG_GECKOS = {
     recessive: "50% Het Ghost Oreo",
     sex: "Female · 母",
     dob: "20 Oct 2026",
-    status: "available"
+    status: "reserved",
+    video: "../../picker-lg/videos/E088.mp4",
+    poster: "../../picker-lg/videos/E088-poster.jpg"
   },
   "E091": {
     code: "LÓ-E091",

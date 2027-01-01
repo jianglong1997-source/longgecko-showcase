@@ -931,7 +931,10 @@
     "recessive": "50% Het Ghost Oreo",
     "sex": "Female · 母",
     "dob": "20 Oct 2026",
-    "status": "available"
+    "status": "reserved",
+    "private_reserved": true,
+    "video": "../../videos/E088.mp4",
+    "poster": "../../videos/E088-poster.jpg"
   },
   {
     "id": "E091",
