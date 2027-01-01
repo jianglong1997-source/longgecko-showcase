@@ -108,7 +108,9 @@ window.LG_GECKOS = {
     recessive: "Het Zulu · 66% Het Patty",
     sex: "Female · 母",
     dob: "10 Feb 2026",
-    status: "available"
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/E014.mp4",
+    poster: "../../picker-lg/videos/E014-poster.jpg"
   },
   "E015": {
     code: "LÓ-E015",

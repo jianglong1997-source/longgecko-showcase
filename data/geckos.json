@@ -131,7 +131,10 @@
     "recessive": "Het Zulu · 66% Het Patty",
     "sex": "Female · 母",
     "dob": "10 Feb 2026",
-    "status": "available"
+    "status": "not_for_sale",
+    "private_not_for_sale": true,
+    "video": "../../videos/E014.mp4",
+    "poster": "../../videos/E014-poster.jpg"
   },
   {
     "id": "E015",
