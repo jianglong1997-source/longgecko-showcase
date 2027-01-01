@@ -112,6 +112,16 @@ window.LG_GECKOS = {
     video: "../../videos/E042.mp4",
     poster: "../../videos/E042-poster.jpg"
   },
+  "E044": {
+    code: "LÓ-E044",
+    morph: "Whiteout Patty",
+    recessive: "Het Amel · 50% Het Oreo",
+    sex: "Male · 公",
+    dob: "6 Jul 2026",
+    status: "reserved",
+    video: "../../videos/E044.mp4",
+    poster: "../../videos/E044-poster.jpg"
+  },
   "E045": {
     code: "LÓ-E045",
     morph: "Whiteout Amel Patty",
@@ -351,5 +361,15 @@ window.LG_GECKOS = {
     status: "available",
     video: "../../videos/E105.mp4",
     poster: "../../videos/E105-poster.jpg"
+  },
+  "E108": {
+    code: "LÓ-E108",
+    morph: "Stripe Oreo Zero",
+    recessive: "Het Patty · 66% Het Ghost",
+    sex: "Male · 公",
+    dob: "15 Sep 2026",
+    status: "reserved",
+    video: "../../videos/E108.mp4",
+    poster: "../../videos/E108-poster.jpg"
   }
 };

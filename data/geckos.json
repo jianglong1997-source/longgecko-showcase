@@ -441,8 +441,7 @@
     "dob": "6 Jul 2026",
     "status": "reserved",
     "video": "../../videos/E044.mp4",
-    "poster": "../../videos/E044-poster.jpg",
-    "private_reserved": true
+    "poster": "../../videos/E044-poster.jpg"
   },
   {
     "id": "E045",
@@ -546,10 +545,10 @@
     "recessive": "Het Amel · 50% Het Oreo",
     "sex": "Female · 母",
     "dob": "9 Aug 2026",
-    "status": "reserved",
-    "private_reserved": true,
+    "status": "not_for_sale",
     "video": "../../videos/E053.mp4",
-    "poster": "../../videos/E053-poster.jpg"
+    "poster": "../../videos/E053-poster.jpg",
+    "private_not_for_sale": true
   },
   {
     "id": "E054",
@@ -899,10 +898,10 @@
     "recessive": "—",
     "sex": "Male · 公",
     "dob": "28 Sep 2026",
-    "status": "reserved",
-    "private_reserved": true,
+    "status": "not_for_sale",
     "video": "../../videos/E085.mp4",
-    "poster": "../../videos/E085-poster.jpg"
+    "poster": "../../videos/E085-poster.jpg",
+    "private_not_for_sale": true
   },
   {
     "id": "E086",
@@ -934,10 +933,10 @@
     "recessive": "50% Het Ghost Oreo",
     "sex": "Female · 母",
     "dob": "20 Oct 2026",
-    "status": "reserved",
-    "private_reserved": true,
+    "status": "not_for_sale",
     "video": "../../videos/E088.mp4",
-    "poster": "../../videos/E088-poster.jpg"
+    "poster": "../../videos/E088-poster.jpg",
+    "private_not_for_sale": true
   },
   {
     "id": "E091",
@@ -1091,7 +1090,6 @@
     "dob": "15 Sep 2026",
     "status": "reserved",
     "video": "../../videos/E108.mp4",
-    "poster": "../../videos/E108-poster.jpg",
-    "private_reserved": true
+    "poster": "../../videos/E108-poster.jpg"
   }
 ]

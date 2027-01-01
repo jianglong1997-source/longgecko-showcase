@@ -75,6 +75,7 @@
         <button type="button" class="pk-pill" data-v="available" aria-pressed="false">可售</button>
         <button type="button" class="pk-pill" data-v="sold" aria-pressed="false">已售</button>
         <button type="button" class="pk-pill" data-v="reserved" aria-pressed="false">已预留</button>
+        <button type="button" class="pk-pill" data-v="not_for_sale" aria-pressed="false">不卖品</button>
       </div>
       <div class="pk-group" id="f-video" role="group" aria-label="影片">
         <button type="button" class="pk-pill" data-v="all" aria-pressed="true">全部</button>
@@ -93,7 +94,7 @@
   <p class="pk-foot">LONGGECKO · INTERNAL</p>
 </main>
 
-<script src="geckos.js?v=202701011626"></script>
+<script src="geckos.js?v=202701011627"></script>
 <script>
 (function () {
   var BASE = "https://jianglong1997-source.github.io/longgecko-showcase/g/";
@@ -123,6 +124,8 @@
       dob: g.dob || "—",
       sold: String(g.status || "").trim().toLowerCase() === "sold",
       reserved: String(g.status || "").trim().toLowerCase() === "reserved",
+      nfs: String(g.status || "").trim().toLowerCase() === "not_for_sale",
+      hidden: ["available", "reserved", "sold"].indexOf(String(g.status || "").trim().toLowerCase()) < 0,
       video: g.video ? bust((String(g.video).indexOf("picker-lg/") >= 0 ? "" : "../") + String(g.video).replace(/^(?:\.\.\/)+/, "").replace("picker-lg/", "")) : "",
       poster: g.poster ? bust((String(g.poster).indexOf("picker-lg/") >= 0 ? "" : "../") + String(g.poster).replace(/^(?:\.\.\/)+/, "").replace("picker-lg/", "")) : "",
       url: BASE + id + "/"
@@ -140,14 +143,15 @@
   }
 
   function matches(g) {
-    if (state.status === "available" && (g.sold || g.reserved)) return false;
+    if (state.status === "available" && (g.sold || g.reserved || g.hidden)) return false;
     if (state.status === "reserved" && !g.reserved) return false;
+    if (state.status === "not_for_sale" && !g.nfs) return false;
     if (state.status === "sold" && !g.sold) return false;
     if (state.video === "yes" && !g.video) return false;
     if (state.video === "no" && g.video) return false;
     var q = state.q.trim().toLowerCase().replace(/^l[óo]-/, "");
     if (!q) return true;
-    var hay = [g.id, g.code, g.morph, g.recessive, g.sex, g.dob, g.sold ? "已售 sold" : (g.reserved ? "已预留 reserved" : "可售 available")].join(" ").toLowerCase();
+    var hay = [g.id, g.code, g.morph, g.recessive, g.sex, g.dob, g.nfs ? "不卖品 not for sale" : (g.hidden ? "未公开" : (g.sold ? "已售 sold" : (g.reserved ? "已预留 reserved" : "可售 available")))].join(" ").toLowerCase();
     return q.split(/\s+/).every(function (t) { return hay.indexOf(t) !== -1; });
   }
 
@@ -160,18 +164,18 @@
       '<div class="pk-media">' + media + '</div>' +
       '<div class="pk-info">' +
         '<div class="pk-top"><h2 class="pk-code">' + esc(g.code) + '</h2>' +
-          '<span class="pill ' + ((g.sold || g.reserved) ? "sold" : "available") + '">' + (g.sold ? "已售 Sold Out" : (g.reserved ? "已预留 Reserved" : "可售 Available")) + '</span></div>' +
+          '<span class="pill ' + ((g.sold || g.reserved || g.hidden) ? "sold" : "available") + '">' + (g.nfs ? "不卖品 Not for Sale" : (g.hidden ? "未公开" : (g.sold ? "已售 Sold Out" : (g.reserved ? "已预留 Reserved" : "可售 Available")))) + '</span></div>' +
         '<p class="pk-morph">' + esc(g.morph) + '</p>' +
         '<p class="pk-rec">' + esc(g.recessive) + '</p>' +
         '<dl class="pk-rows"><dt>性别</dt><dd>' + esc(g.sex) + '</dd><dt>出生日期</dt><dd>' + esc(g.dob) + '</dd>' +
           '<dt>影片</dt><dd>' + (g.video ? "有影片" : "待补影片") + '</dd></dl>' +
-        ((g.video && !g.reserved) ? '' +
+        ((g.video && !g.hidden) ? '' +
         '<div class="pk-actions">' +
           '<button type="button" class="pk-btn pk-copy" data-url="' + esc(g.url) + '">复制客户链接</button>' +
           '<a class="pk-btn pk-open" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer">打开单只展示页</a>' +
         '</div>' +
         '<p class="pk-url">' + esc(g.url) + '</p>' +
-'' : '<div class="pk-actions"><p class="pk-url">' + (g.reserved ? '未公开 · 私人预留' : (g.video ? '未公开' : '未公开 · 待补影片')) + '</p></div>') +
+'' : '<div class="pk-actions"><p class="pk-url">' + (g.nfs ? '未公开 · 不卖品' : (g.video ? '未公开' : '未公开 · 待补影片')) + '</p></div>') +
       '</div>' +
     '</article>';
   }

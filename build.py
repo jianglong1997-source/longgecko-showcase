@@ -2,9 +2,10 @@
 """LongGecko showcase generator (single source of truth: data/geckos.json).
 
 Usage:  python3 build.py [--sync-status E2026.csv]
-Public homepage and g/ pages include only E 2026 geckos with a video that are available or sold.
-Reserved geckos are private. Set private_reserved: true in geckos.json to keep a gecko reserved
-and private regardless of sheet sync. picker-lg/ keeps all geckos.
+Public homepage and g/ pages include only E 2026 geckos with a video that are available, reserved or sold.
+Reserved means a customer pre-order and is public. Not-for-sale breeding keepers are private.
+Set private_not_for_sale: true in geckos.json to keep a gecko not for sale and private
+regardless of sheet sync. picker-lg/ keeps all geckos.
 Optional CSV exported from E 2026 updates statuses by the headers 个体编号 and 交易状态.
 geckos.json status may be available, sold, reserved, or the sheet value 已收订金（预留）;
 every build normalizes 已收订金（预留） to reserved.
@@ -17,7 +18,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://jianglong1997-source.github.io/longgecko-showcase"
 VERSION = "202612261250"
-ASSET_VERSION = "202701011626"
+ASSET_VERSION = "202701011627"
 WA_PHONE = "60135525212"
 LOGO_OG = BASE + "/assets/logo.png"
 
@@ -39,12 +40,18 @@ def normalize_status(value):
         "已预留", "已預留", "预留", "預留", "保留", "已保留"
     ):
         return "reserved"
+    if low in ("not_for_sale", "not for sale") or compact in ("不卖品", "不賣品"):
+        return "not_for_sale"
     if low in ("available", "可售", "在售"):
         return "available"
     return v
 
 def locked(g):
-    return bool(g.get("private_reserved", False))
+    return bool(g.get("private_not_for_sale", False)) or bool(g.get("private_reserved", False))
+
+def is_nfs(g):
+    return bool(g.get("private_not_for_sale", False)) or (
+        not g.get("private_reserved", False) and normalize_status(g.get("status", "")) == "not_for_sale")
 
 def is_sold(g):
     if locked(g):
@@ -52,7 +59,9 @@ def is_sold(g):
     return normalize_status(g.get("status", "")) == "sold"
 
 def is_reserved(g):
-    if locked(g):
+    if g.get("private_not_for_sale", False):
+        return False
+    if g.get("private_reserved", False):
         return True
     return normalize_status(g.get("status", "")) == "reserved"
 
@@ -60,8 +69,8 @@ def has_video(g):
     return bool(str(g.get("video") or "").strip())
 
 def is_public(g):
-    return (has_video(g) and not locked(g) and not is_reserved(g)
-            and normalize_status(g.get("status", "")) in ("available", "sold"))
+    return (has_video(g) and not locked(g) and not is_nfs(g)
+            and normalize_status(g.get("status", "")) in ("available", "reserved", "sold"))
 
 def media_path(value):
     rel = str(value)
@@ -138,15 +147,21 @@ def sync_sheet_status(data, csv_path):
     for g in data:
         gid = g["id"]
         if locked(g):
-            g["status"] = "reserved"
+            g["status"] = "not_for_sale" if g.get("private_not_for_sale", False) else "reserved"
             continue
         if gid not in sheet:
             continue
         original = sheet[gid]
         mapped = normalize_status(original)
-        if mapped in ("sold", "reserved", "available"):
+        if mapped in ("sold", "reserved", "available", "not_for_sale"):
+            if mapped == "not_for_sale":
+                g["private_not_for_sale"] = True
             g["status"] = mapped
-        elif original not in ("", "待确认", "暂不上架", "暂不出售"):
+        elif original in ("死亡", "已死亡", "dead", "种用", "種用", "留种", "留種"):
+            g["status"] = {"已死亡": "dead", "死亡": "dead", "dead": "dead"}.get(original, "breeding")
+        elif original == "暂不上架":
+            g["status"] = "unlisted"
+        elif original not in ("", "待确认", "暂不出售"):
             print(f"Unmapped sheet status for {gid}: {original}; kept existing status.")
 
 
@@ -304,7 +319,7 @@ def geckos_js(data):
     for g in data:
         fields = [("code", g["code"]), ("morph", clean_het(g.get("morph", "—"))),
                   ("recessive", clean_het(g.get("recessive", "—"))), ("sex", g.get("sex", "")),
-                  ("dob", g.get("dob", "—")), ("status", "sold" if is_sold(g) else ("reserved" if is_reserved(g) else "available"))]
+                  ("dob", g.get("dob", "—")), ("status", "not_for_sale" if is_nfs(g) else ("sold" if is_sold(g) else ("reserved" if is_reserved(g) else ("available" if normalize_status(g.get("status", "")) == "available" else normalize_status(g.get("status", ""))))))]
         if g.get("video"):
             fields.append(("video", g["video"]))
         if g.get("poster"):
@@ -315,15 +330,16 @@ def geckos_js(data):
     out.append("};\n")
     return "\n".join(out)
 
-PUBLIC_FIELDS = {"id", "tab", "code", "morph", "recessive", "sex", "dob", "status", "video", "poster", "private_reserved"}
+PUBLIC_FIELDS = {"id", "tab", "code", "morph", "recessive", "sex", "dob", "status", "video", "poster", "private_reserved", "private_not_for_sale"}
 
 def validate_public_data(data):
     for g in data:
         gid = g.get("id", "")
         if not re.fullmatch(r"E[0-9]+", gid) or g.get("tab") != "E 2026" or g.get("code") != "LÓ-" + gid:
             sys.exit(f"Only E 2026 geckos may be published: {gid!r}")
-        if "private_reserved" in g and not isinstance(g["private_reserved"], bool):
-            sys.exit(f"private_reserved must be true or false for {gid}")
+        for lock_name in ("private_reserved", "private_not_for_sale"):
+            if lock_name in g and not isinstance(g[lock_name], bool):
+                sys.exit(f"{lock_name} must be true or false for {gid}")
         extra = set(g) - PUBLIC_FIELDS
         if extra:
             sys.exit(f"Non-public fields for {gid}: {', '.join(sorted(extra))}")
@@ -429,7 +445,7 @@ def main():
         if has_video(g) and not os.path.exists(os.path.join(ROOT, media_path(g["video"]))):
             sys.exit(f"Missing video file for {gid}: {g['video']}")
         if locked(g):
-            g["status"] = "reserved"
+            g["status"] = "not_for_sale" if g.get("private_not_for_sale", False) else "reserved"
         elif "status" in g:
             g["status"] = normalize_status(g["status"])
 
@@ -477,7 +493,8 @@ def main():
     build_overviews()
     n_sold = sum(is_sold(g) for g in data)
     n_reserved = sum(is_reserved(g) for g in data)
-    print(f"Built {len(data)} geckos ({len(data)-n_sold-n_reserved} available, {n_reserved} reserved, {n_sold} sold); "
+    n_nfs = sum(is_nfs(g) for g in data)
+    print(f"Built {len(data)} geckos ({n_reserved} reserved, {n_nfs} not for sale, {n_sold} sold); "
           f"{len(public_data)} public geckos with video, {2*len(public_data)} public pages.")
 
 if __name__ == "__main__":
