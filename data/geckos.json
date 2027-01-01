@@ -1098,6 +1098,19 @@
     "status": "available"
   },
   {
+    "id": "E107",
+    "tab": "E 2026",
+    "code": "LÓ-E107",
+    "morph": "Whiteout Patty",
+    "recessive": "Het Ghost Oreo",
+    "sex": "Male · 公",
+    "dob": "6 Sep 2026",
+    "status": "not_for_sale",
+    "private_not_for_sale": true,
+    "video": "../../videos/E107.mp4",
+    "poster": "../../videos/E107-poster.jpg"
+  },
+  {
     "id": "E108",
     "tab": "E 2026",
     "code": "LÓ-E108",

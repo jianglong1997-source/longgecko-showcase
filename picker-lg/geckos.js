@@ -892,6 +892,16 @@ window.LG_GECKOS = {
     dob: "27 May 2026",
     status: "available"
   },
+  "E107": {
+    code: "LÓ-E107",
+    morph: "Whiteout Patty",
+    recessive: "Het Ghost Oreo",
+    sex: "Male · 公",
+    dob: "6 Sep 2026",
+    status: "not_for_sale",
+    video: "../../picker-lg/videos/E107.mp4",
+    poster: "../../picker-lg/videos/E107-poster.jpg"
+  },
   "E108": {
     code: "LÓ-E108",
     morph: "Stripe Oreo Zero",
