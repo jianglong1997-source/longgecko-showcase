@@ -439,7 +439,7 @@
     "recessive": "Het Amel · 50% Het Oreo",
     "sex": "Male · 公",
     "dob": "6 Jul 2026",
-    "status": "available"
+    "status": "reserved"
   },
   {
     "id": "E045",
@@ -1077,7 +1077,7 @@
     "recessive": "Het Patty · 66% Het Ghost",
     "sex": "Male · 公",
     "dob": "15 Sep 2026",
-    "status": "available",
+    "status": "reserved",
     "video": "../../videos/E108.mp4",
     "poster": "../../videos/E108-poster.jpg"
   }

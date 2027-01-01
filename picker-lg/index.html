@@ -74,6 +74,7 @@
         <button type="button" class="pk-pill" data-v="all" aria-pressed="true">全部</button>
         <button type="button" class="pk-pill" data-v="available" aria-pressed="false">可售</button>
         <button type="button" class="pk-pill" data-v="sold" aria-pressed="false">已售</button>
+        <button type="button" class="pk-pill" data-v="reserved" aria-pressed="false">已预留</button>
       </div>
       <div class="pk-group" id="f-video" role="group" aria-label="影片">
         <button type="button" class="pk-pill" data-v="all" aria-pressed="true">全部</button>
@@ -92,7 +93,7 @@
   <p class="pk-foot">LONGGECKO · INTERNAL</p>
 </main>
 
-<script src="../data/geckos.js?v=202612261250"></script>
+<script src="geckos.js?v=202701011510"></script>
 <script>
 (function () {
   var BASE = "https://jianglong1997-source.github.io/longgecko-showcase/g/";
@@ -121,6 +122,7 @@
       sex: g.sex || "—",
       dob: g.dob || "—",
       sold: String(g.status || "").trim().toLowerCase() === "sold",
+      reserved: String(g.status || "").trim().toLowerCase() === "reserved",
       video: g.video ? bust(String(g.video).replace(/^(\.\.\/)+/, "../")) : "",
       poster: g.poster ? bust(String(g.poster).replace(/^(\.\.\/)+/, "../")) : "",
       url: BASE + id + "/"
@@ -138,13 +140,14 @@
   }
 
   function matches(g) {
-    if (state.status === "available" && g.sold) return false;
+    if (state.status === "available" && (g.sold || g.reserved)) return false;
+    if (state.status === "reserved" && !g.reserved) return false;
     if (state.status === "sold" && !g.sold) return false;
     if (state.video === "yes" && !g.video) return false;
     if (state.video === "no" && g.video) return false;
     var q = state.q.trim().toLowerCase().replace(/^l[óo]-/, "");
     if (!q) return true;
-    var hay = [g.id, g.code, g.morph, g.recessive, g.sex, g.dob, g.sold ? "已售 sold" : "可售 available"].join(" ").toLowerCase();
+    var hay = [g.id, g.code, g.morph, g.recessive, g.sex, g.dob, g.sold ? "已售 sold" : (g.reserved ? "已预留 reserved" : "可售 available")].join(" ").toLowerCase();
     return q.split(/\s+/).every(function (t) { return hay.indexOf(t) !== -1; });
   }
 
@@ -157,16 +160,18 @@
       '<div class="pk-media">' + media + '</div>' +
       '<div class="pk-info">' +
         '<div class="pk-top"><h2 class="pk-code">' + esc(g.code) + '</h2>' +
-          '<span class="pill ' + (g.sold ? "sold" : "available") + '">' + (g.sold ? "已售 Sold Out" : "可售 Available") + '</span></div>' +
+          '<span class="pill ' + ((g.sold || g.reserved) ? "sold" : "available") + '">' + (g.sold ? "已售 Sold Out" : (g.reserved ? "已预留 Reserved" : "可售 Available")) + '</span></div>' +
         '<p class="pk-morph">' + esc(g.morph) + '</p>' +
         '<p class="pk-rec">' + esc(g.recessive) + '</p>' +
         '<dl class="pk-rows"><dt>性别</dt><dd>' + esc(g.sex) + '</dd><dt>出生日期</dt><dd>' + esc(g.dob) + '</dd>' +
           '<dt>影片</dt><dd>' + (g.video ? "有影片" : "待补影片") + '</dd></dl>' +
+        (g.video ? '' +
         '<div class="pk-actions">' +
           '<button type="button" class="pk-btn pk-copy" data-url="' + esc(g.url) + '">复制客户链接</button>' +
           '<a class="pk-btn pk-open" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer">打开单只展示页</a>' +
         '</div>' +
         '<p class="pk-url">' + esc(g.url) + '</p>' +
+'' : '<div class="pk-actions"><p class="pk-url">未公开 · 待补影片</p></div>') +
       '</div>' +
     '</article>';
   }

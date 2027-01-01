@@ -58,23 +58,26 @@
 
   // Case-insensitive: "Sold", "SOLD", " sold " all count as sold.
   var sold = String(g.status || "").trim().toLowerCase() === "sold";
+  var reserved = String(g.status || "").trim().toLowerCase() === "reserved";
+  var unavailable = sold || reserved;
+  var label = sold ? "Sold Out · 已售" : (reserved ? "Reserved · 已预留" : "Available · 在售");
   var pill = document.getElementById("pill");
   if (pill) {
-    pill.className = "pill " + (sold ? "sold" : "available");
-    pill.textContent = sold ? "Sold Out · 已售" : "Available · 在售";
+    pill.className = "pill " + (unavailable ? "sold" : "available");
+    pill.textContent = label;
   }
-  set("r-status", sold ? "Sold Out · 已售" : "Available · 在售");
+  set("r-status", label);
 
   var cta = document.getElementById("cta");
   if (!cta) return;
   cta.innerHTML = "";
-  if (sold) {
+  if (unavailable) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "btn btn-sold";
     b.disabled = true;
     b.setAttribute("aria-disabled", "true");
-    b.textContent = "Sold Out · 已售";
+    b.textContent = label;
     cta.appendChild(b);
   } else {
     var phone = String(cfg.WHATSAPP_PHONE || "60135525212").replace(/[^0-9]/g, "");

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """LongGecko showcase generator (single source of truth: data/geckos.json).
 
-Usage:  python3 build.py
+Usage:  python3 build.py [--sync-status E2026.csv]
+Public homepage and g/ pages include only E 2026 geckos with a video; picker-lg/ keeps all.
+Optional CSV exported from E 2026 updates statuses by the headers 个体编号 and 交易状态.
+geckos.json status may be available, sold, reserved, or the sheet value 已收订金（预留）;
+every build normalizes 已收订金（预留） to reserved.
 Generates the public index.html, data/geckos.js, robots.txt, the internal picker-lg/ and g/<ID>/index.html and g/<id>/index.html (lowercase redirect)
 for every gecko in data/geckos.json. Never writes prices or customer info.
 """  
@@ -11,6 +15,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://jianglong1997-source.github.io/longgecko-showcase"
 VERSION = "202612261250"
+ASSET_VERSION = "202701011510"
 WA_PHONE = "60135525212"
 LOGO_OG = BASE + "/assets/logo.png"
 
@@ -21,8 +26,58 @@ def clean_het(s):
     # Never show "100%" before Het; keep partial percentages (50%, 60%, 66% ...).
     return re.sub(r"\b100\s*%\s*(?=het)", "", str(s), flags=re.I)
 
+def normalize_status(value):
+    v = str(value or "").strip()
+    low = v.lower()
+    compact = re.sub(r"\s+", "", v).replace("(", "（").replace(")", "）")
+    if low in ("sold", "已售") or compact.startswith("已售（"):
+        return "sold"
+    if low == "reserved" or compact in (
+        "已收订金（预留）", "已收訂金（預留）", "已收订金", "已收訂金",
+        "已预留", "已預留", "预留", "預留", "保留", "已保留"
+    ):
+        return "reserved"
+    if low in ("available", "可售", "在售"):
+        return "available"
+    return v
+
 def is_sold(g):
-    return str(g.get("status", "")).strip().lower() == "sold"
+    return normalize_status(g.get("status", "")) == "sold"
+
+def is_reserved(g):
+    return normalize_status(g.get("status", "")) == "reserved"
+
+def has_video(g):
+    return bool(str(g.get("video") or "").strip())
+
+def sync_sheet_status(data, csv_path):
+    # Use a CSV exported from E 2026. Columns are found by their header names.
+    import csv
+    with open(csv_path, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        headers = [h.strip() for h in (reader.fieldnames or [])]
+        if "个体编号" not in headers or "交易状态" not in headers:
+            sys.exit("E 2026 CSV must contain 个体编号 and 交易状态 columns.")
+        reader.fieldnames = headers
+        sheet = {}
+        for row in reader:
+            gid = (row.get("个体编号") or "").strip()
+            if not re.fullmatch(r"E[0-9]+", gid):
+                continue
+            if gid in sheet:
+                sys.exit(f"Duplicate sheet id: {gid}")
+            sheet[gid] = (row.get("交易状态") or "").strip()
+    for g in data:
+        gid = g["id"]
+        if gid not in sheet:
+            continue
+        original = sheet[gid]
+        mapped = normalize_status(original)
+        if mapped in ("sold", "reserved", "available"):
+            g["status"] = mapped
+        elif original not in ("", "待确认", "暂不上架", "暂不出售"):
+            print(f"Unmapped sheet status for {gid}: {original}; kept existing status.")
+
 
 def wa_href(code):
     msg = "Hi LongGecko, I'd like to inquire about " + code
@@ -87,9 +142,11 @@ def media_block(g):
 def page(g):
     gid = g["id"]
     sold = is_sold(g)
-    status_txt = "Sold Out · 已售" if sold else "Available · 在售"
-    if sold:
-        cta = '<button type="button" class="btn btn-sold" disabled aria-disabled="true">Sold Out · 已售</button>'
+    reserved = is_reserved(g)
+    unavailable = sold or reserved
+    status_txt = "Sold Out · 已售" if sold else ("Reserved · 已预留" if reserved else "Available · 在售")
+    if unavailable:
+        cta = f'<button type="button" class="btn btn-sold" disabled aria-disabled="true">{status_txt}</button>'
     else:
         cta = f'<a class="btn btn-wa" href="{wa_href(g["code"])}">WhatsApp 咨询 · Inquire on WhatsApp</a>'
     morph = clean_het(g.get("morph", "—")) or "—"
@@ -113,7 +170,7 @@ def page(g):
 <main class="page">
   <header class="topbar">
     <img class="logo" src="../../assets/logo.png" alt="LongGecko">
-    <span id="pill" class="pill {"sold" if sold else "available"}">{status_txt}</span>
+    <span id="pill" class="pill {"sold" if unavailable else "available"}">{status_txt}</span>
   </header>
 
   <section class="showcase">
@@ -142,8 +199,8 @@ def page(g):
   <p class="foot">LONGGECKO</p>
 </main>
 <script src="../../data/config.js?v={VERSION}"></script>
-<script src="../../data/geckos.js?v={VERSION}"></script>
-<script src="../../assets/gecko.js?v={VERSION}"></script>
+<script src="../../data/geckos.js?v={ASSET_VERSION}"></script>
+<script src="../../assets/gecko.js?v={ASSET_VERSION}"></script>
 </body>
 </html>
 """  
@@ -176,7 +233,7 @@ def geckos_js(data):
     for g in data:
         fields = [("code", g["code"]), ("morph", clean_het(g.get("morph", "—"))),
                   ("recessive", clean_het(g.get("recessive", "—"))), ("sex", g.get("sex", "")),
-                  ("dob", g.get("dob", "—")), ("status", "sold" if is_sold(g) else "available")]
+                  ("dob", g.get("dob", "—")), ("status", "sold" if is_sold(g) else ("reserved" if is_reserved(g) else "available"))]
         if g.get("video"):
             fields.append(("video", g["video"]))
         if g.get("poster"):
@@ -201,8 +258,13 @@ def validate_public_data(data):
     folder = os.path.join(ROOT, "g")
     if os.path.isdir(folder):
         for name in os.listdir(folder):
+            path = os.path.join(folder, name)
+            if os.path.islink(path) or not os.path.isdir(path):
+                sys.exit(f"Unexpected entry: g/{name}")
             if name.upper() not in published:
-                sys.exit(f"Unpublished or non-E page exists: g/{name}")
+                sys.exit(f"Unknown or non-E page exists: g/{name}")
+            if set(os.listdir(path)) - {"index.html"}:
+                sys.exit(f"Unexpected files in g/{name}")
 
 def build_overviews():
     robots_tag = r"""<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>"""
@@ -214,7 +276,8 @@ def build_overviews():
         text, n = re.subn(robots_tag, lambda m: desired, text, flags=re.I)
         if not n:
             text = text.replace("<head>", "<head>" + chr(10) + desired, 1)
-        text = re.sub(r"data/geckos\.js\?v=[0-9A-Za-z]+", "data/geckos.js?v=" + VERSION, text)
+        text = re.sub(r'(?:[.][.]/)?data/geckos[.]js[?]v=[0-9A-Za-z]+|geckos[.]js[?]v=[0-9A-Za-z]+',
+                      ("geckos.js" if private else "data/geckos.js") + "?v=" + ASSET_VERSION, text)
         if private:
             if "内部选守宫总览" not in text or "自用目录 · 不发给客户" not in text:
                 sys.exit("Internal picker labels are missing.")
@@ -247,9 +310,19 @@ def build_overviews():
 
 
 def main():
-    with open(os.path.join(ROOT, "data", "geckos.json"), encoding="utf-8") as f:
-        data = json.load(f)
+    import argparse
+    parser = argparse.ArgumentParser(description="Build LongGecko public site and internal picker.")
+    parser.add_argument("--sync-status", metavar="CSV", help="CSV exported from the current E 2026 sheet")
+    args = parser.parse_args()
+
+    data_path = os.path.join(ROOT, "data", "geckos.json")
+    with open(data_path, encoding="utf-8") as f:
+        raw = f.read()
+    data = json.loads(raw)
     validate_public_data(data)
+    if args.sync_status:
+        sync_sheet_status(data, args.sync_status)
+
     seen = set()
     for g in data:
         gid = g["id"]
@@ -258,11 +331,44 @@ def main():
         if gid.lower() in seen:
             sys.exit(f"Duplicate slug: {gid}")
         seen.add(gid.lower())
-        if g.get("video") and not os.path.exists(os.path.join(ROOT, g["video"].replace("../../", ""))):
+
+        # A newly added, web-ready video and poster in videos/ can publish an existing gecko.
+        if not has_video(g):
+            video = os.path.join(ROOT, "videos", gid + ".mp4")
+            poster = os.path.join(ROOT, "videos", gid + "-poster.jpg")
+            if os.path.isfile(video) and os.path.isfile(poster):
+                g["video"] = "../../videos/" + gid + ".mp4"
+                g["poster"] = "../../videos/" + gid + "-poster.jpg"
+
+        if has_video(g) and not os.path.exists(os.path.join(ROOT, g["video"].replace("../../", ""))):
             sys.exit(f"Missing video file for {gid}: {g['video']}")
+        if "status" in g:
+            g["status"] = normalize_status(g["status"])
+
+    if data != json.loads(raw):
+        with open(data_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write(chr(10))
+
+    public_data = [g for g in data if has_video(g)]
+    public_slugs = {slug for g in public_data for slug in (g["id"], g["id"].lower())}
+
     with open(os.path.join(ROOT, "data", "geckos.js"), "w", encoding="utf-8") as f:
+        f.write(geckos_js(public_data))
+    with open(os.path.join(ROOT, "picker-lg", "geckos.js"), "w", encoding="utf-8") as f:
         f.write(geckos_js(data))
-    for g in data:
+
+    folder = os.path.join(ROOT, "g")
+    if os.path.isdir(folder):
+        for name in os.listdir(folder):
+            if name not in public_slugs:
+                d = os.path.join(folder, name)
+                index = os.path.join(d, "index.html")
+                if os.path.exists(index):
+                    os.remove(index)
+                os.rmdir(d)
+
+    for g in public_data:
         for slug, content in ((g["id"], page(g)), (g["id"].lower(), redirect(g))):
             d = os.path.join(ROOT, "g", slug)
             os.makedirs(d, exist_ok=True)
@@ -270,7 +376,9 @@ def main():
                 f.write(content)
     build_overviews()
     n_sold = sum(is_sold(g) for g in data)
-    print(f"Built {len(data)} geckos ({len(data)-n_sold} available, {n_sold} sold), {2*len(data)} pages.")
+    n_reserved = sum(is_reserved(g) for g in data)
+    print(f"Built {len(data)} geckos ({len(data)-n_sold-n_reserved} available, {n_reserved} reserved, {n_sold} sold); "
+          f"{len(public_data)} public geckos with video, {2*len(public_data)} public pages.")
 
 if __name__ == "__main__":
     main()
